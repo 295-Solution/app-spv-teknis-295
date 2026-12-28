@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2442">
+  <title>Aplikasi SPV Teknis — 295 Technology Solution</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAABgFBMVEUPJEL8/P0AAABqdokwQlwnOlXm6ew6S2RWZXqkq7fR1dpIWG93gpOao6+ttL6Ol6azucMaMU4CjdYCmee8wsoLQm3EydDa3eLd4OQJVYkCkt0Co/cLPGQFcrEEfsJda4BgboKBjJs/UGgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8kHjeAAAAgHRSTlP//wD//////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANxXgPsAAAIlSURBVHja7ZrbcsIgEEA3RSDmotHEW6328v8fWSAkEiBEq+tMHc6DzixkT4WFdAbgzQLuxMn30OweBzw8vaUAhPQDBeDkvxgAKX9vAKz8nQHQ8msD4OVvDYCYXxmeIQDANDxBAKi8giASiUQikYiHj8PhsMEUnI/1cY0pONXrd1TBuX7HFZyOdT0mmA2g1GiifdQT6+Pye7XZbD78+fNkCGuIbiGZEd0WWpKZnZciwGVzl4xOCwQL1VDZZjItSGeuIHUFSSniczf87QhKLUgCAj4fUDHZn7ePsWrR0qhokmrBouv9KSdFfC8DAhsqMxSwFJ+ZMaLpXgT2WjD68DUCIGpsG/GZD8TyR3y1AnqXIFUCN48UV48QlCIDga2bh6lq+Ztg1S8dLgdfZJirmRhQqQYpyGfcWmxhAdkypx6JKvOc9+S8UuWVOdW7K3lY0NhPqKLbJT5yj0ANaUBQWgt20RYP390gSPi4gKpdQGxymsu8FM2embSJqE1e6SUd2CrIVVvyaP2IhmxcIGfzmupVm0c2VthsXFBcRjCMMRIW80kBnU6/UrXw431jseAQSUFBLKSRmoGSdS+K1O67ZOFJLvzVqJfacEVJ7/7WMiVXC7bUeeF0FHD/L8hIv+XZZGloq+DEg/xbZ2Yg7evg0+77ZdTgKv4THYlEIpFXIx6xTAv+/znaC5xl4h/34h9Y4x+5418awL/2gH9xA//qyRMuz6Bc//kFq7oV3N/yDx8AAAAASUVORK5CYII=">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root{--navy:#0f2442;--navy2:#132c52;--slate:#526078;--blue:#1d5fd6;--bg:#f3f6fb;--line:#e2e8f0;--text:#10213b;--white:#fff;--radius:15px;--shadow:0 1px 2px rgba(15,36,66,.04),0 6px 18px rgba(15,36,66,.04)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid #8fb4f5;outline-offset:2px}
+a{color:var(--blue)}
+img{max-width:100%}
+svg{flex:none}
+.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:linear-gradient(180deg,var(--navy) 0%,var(--navy) 65%,#0c1e38 100%);color:#fff;display:flex;flex-direction:column;padding:24px 16px 18px;z-index:50;overflow-y:auto}
+.sidebar-brand{padding:0 8px 22px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand-logo{display:block;width:100%;height:auto;max-width:208px;object-fit:contain;object-position:left center}
+.sidebar-title{margin-top:18px;font-size:18px;font-weight:750;letter-spacing:-.2px;line-height:1.2}
+.sidebar-sub{font-size:11px;color:#a9bad2;margin-top:4px}
+.nav-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#91a6c3;padding:24px 12px 10px}
+.nav-inner{display:flex;flex-direction:column;gap:5px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#c4d0e1;padding:12px 13px;border-radius:10px;font-size:13px;font-weight:600;text-align:left;transition:background .15s,color .15s}
+.nav button:hover{background:var(--navy2);color:#fff}
+.nav button.active{background:var(--blue);color:#fff;box-shadow:0 5px 14px rgba(29,95,214,.28)}
+.nav svg{width:19px;height:19px}
+.mobile-label{display:none}
+.sidebar-links{margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);margin-top:auto}
+.sidebar-links h3{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#91a6c3;margin:0 0 10px;padding:0 12px}
+.sidebar-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#d4deec;text-decoration:none;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:500}
+.sidebar-links a:hover{background:var(--navy2);color:#fff}
+.sidebar-links a svg{width:14px;height:14px;opacity:.65}
+.sidebar-foot{font-size:10px;color:#8296b2;padding:14px 12px 0}
+.app-main{margin-left:248px;min-width:0;min-height:100vh}
+.mobile-top{display:none}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.page-heading{min-width:0}
+h1{font-size:21px;line-height:1.25;margin:0;font-weight:750;letter-spacing:-.4px;color:var(--navy)}
+.today{display:flex;align-items:center;gap:6px;color:var(--slate);font-size:12px;margin-top:4px}
+.today svg{width:14px;height:14px}
+.top-actions{display:flex;align-items:center;gap:10px;flex:none}
+.period{display:flex;align-items:center;gap:7px}
+.period label{font-size:12px;font-weight:600;color:var(--slate)}
+.period input{width:148px}
+.wrap{max-width:1500px;margin:0 auto;padding:24px 28px 40px;min-width:0}
+.page-desc{margin:0 0 18px;color:var(--slate);font-size:13px}
+input,select,textarea{width:100%;min-width:0;border:1px solid #d5deea;border-radius:10px;background:#fff;color:var(--text);padding:10px 12px;min-height:44px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,95,214,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 15px;min-height:42px;font-weight:650;text-decoration:none;line-height:1.25;text-align:center;transition:background .15s,border-color .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:17px;height:17px}
+.primary{background:var(--blue);color:#fff;box-shadow:0 3px 8px rgba(29,95,214,.18)}
+.primary:hover:not(:disabled){background:#174fb8}
+.secondary{background:#fff;color:#1e3150;border-color:#d8e1ed}
+.secondary:hover:not(:disabled){background:#f5f8fd;border-color:#b9c9df}
+.small{min-height:35px;padding:6px 11px;font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:15px;margin:0 0 3px;font-weight:700;letter-spacing:-.15px;color:var(--navy)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.muted{color:var(--slate);font-size:12px;margin:0}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+.status-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:16px;border:1px solid;box-shadow:var(--shadow)}
+.status-banner.pending{background:linear-gradient(110deg,#fff7e8,#fffdf7);border-color:#f5dfb5}
+.status-banner.done{background:linear-gradient(110deg,#eaf8f0,#f7fcf9);border-color:#ccebd9}
+.banner-content{display:flex;align-items:center;gap:14px;min-width:0}
+.banner-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.banner-icon svg{width:23px;height:23px}
+.pending .banner-icon{background:#fdebc8;color:#a16207}
+.done .banner-icon{background:#d2f1df;color:#15803d}
+.status-banner h2{font-size:15px;margin:0 0 3px;color:var(--navy)}
+.status-banner p{margin:0;font-size:12px;color:#526078}
+.status-banner .btn{flex:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{--tone:#1d5fd6;--soft:#eaf1fd;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi.green{--tone:#15803d;--soft:#e8f6ee}.kpi.yellow{--tone:#b77908;--soft:#fff4d9}.kpi.red{--tone:#dc3d43;--soft:#fdecec}.kpi.blue{--tone:#1d5fd6;--soft:#eaf1fd}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kpi .label{font-size:12px;font-weight:650;color:#526078}
+.kpi-icon{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--tone);display:grid;place-items:center;flex:none}
+.kpi-icon svg{width:18px;height:18px}
+.kpi .value{font-size:34px;font-weight:750;line-height:1.15;margin:12px 0 12px;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--navy)}
+.kpi .detail{font-size:11px;color:var(--slate);overflow-wrap:anywhere;line-height:1.6}
+.kpi-progress{height:5px;background:#edf1f6;border-radius:99px;overflow:hidden;margin-bottom:10px}
+.kpi-progress>span{display:block;height:100%;background:var(--tone);border-radius:99px}
+.kpi-target{display:block;font-weight:650;color:var(--tone);margin-bottom:2px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.module{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}
+.table-wrap{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{background:#f6f8fc;color:var(--slate);font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding:11px 10px;white-space:nowrap;font-weight:700}
+td{padding:13px 10px;border-bottom:1px solid #edf1f6;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--slate);font-size:11px}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.link{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 14px;border:1px solid #e0e8f5;background:#f8faff;border-radius:11px;color:var(--navy);text-decoration:none;font-weight:650;font-size:12px}
+.link:hover{background:#edf3ff;border-color:#b8cff5;color:var(--blue)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field>label,.field-label{font-size:12px;font-weight:650;color:#334563}
+.full{grid-column:1/-1}
+.req{color:#dc3d43}
+.hint{font-size:11px;color:#64748b;margin:0}
+.form-section{grid-column:1/-1;min-width:0;padding:16px;border:1px solid #e8edf4;border-radius:13px;background:#fbfcfe}
+.form-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.form-section-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--navy);margin:0}
+.step{width:24px;height:24px;border-radius:7px;background:#e8f0fe;color:var(--blue);display:inline-grid;place-items:center;font-size:11px;font-weight:750;flex:none}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice{border:1px solid var(--line);border-radius:11px;padding:10px;min-width:0;margin:0;background:#fff}
+.choice legend{font-size:12px;font-weight:650;color:#334563;padding:0 4px}
+.segments{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:4px;background:#f0f3f8;padding:3px;border-radius:9px;position:relative}
+.segments input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.segments label{display:flex;align-items:center;justify-content:center;min-height:36px;text-align:center;padding:6px 3px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;color:var(--slate);overflow-wrap:anywhere}
+.segments input:focus-visible+label{outline:2px solid var(--blue)}
+.segments input:checked+label{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,36,66,.12)}
+.segments input[value="OK"]:checked+label,.segments input[value="Ya"]:checked+label,.segments input[value="Lengkap"]:checked+label{background:#dcf5e6;color:#166534}
+.segments input[value="Revisi"]:checked+label,.segments input[value="Kosong"]:checked+label{background:#fde8e8;color:#b4232b}
+.segments input[value="Belum"]:checked+label{background:#fff1cc;color:#92400e}
+.segments input[value="Tidak"]:checked+label{background:#fff;color:#334563}
+.escalation-choice input[value="Ya"]:checked+label{background:#fde8e8;color:#b4232b}
+.focus-group{border:0;padding:0;margin:0;min-width:0;grid-column:1/-1}
+.focus-group legend{font-size:13px;font-weight:700;color:var(--navy);padding:0;margin-bottom:3px}
+.focus-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.focus-count{display:inline-flex;align-items:center;border-radius:999px;background:#edf1f6;color:#526078;padding:3px 9px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.focus-count.has-selection{background:#e8f0fe;color:var(--blue)}
+.focus-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.focus-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-height:40px;padding:8px 12px;border:1px solid #d8e1ed;border-radius:999px;background:#fff;color:#334563;font-size:12px;font-weight:600;line-height:1.3;text-align:center;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(15,36,66,.04);transition:background .15s,border-color .15s,color .15s,transform .1s}
+.focus-chip:hover{border-color:#8fb4f5;background:#f5f8ff}
+.focus-chip:active{transform:scale(.98)}
+.focus-chip svg{display:none;width:15px;height:15px}
+.focus-chip[aria-pressed="true"],.focus-chip[aria-pressed="true"]:hover{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 8px rgba(29,95,214,.2)}
+.focus-chip[aria-pressed="true"] svg{display:block}
+.focus-group.invalid .focus-chips{padding:6px;border:1px solid #dc3d43;border-radius:12px}
+.focus-error{color:#b4232b;font-size:12px;margin:8px 0 0}
+.focus-tags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 9px}
+.focus-tag{display:inline-block;max-width:100%;padding:3px 8px;border-radius:999px;background:#edf3ff;color:#1d5fd6;font-size:11px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.preview{padding:14px;border-radius:11px;background:#f6f8fc;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.preview.green{background:#effaf3;border-color:#ccebd9}.preview.yellow{background:#fff9eb;border-color:#f5dfb5}
+.preview strong{font-size:14px}
+.notice{background:#edf3ff;border:1px solid #dce7fc;color:#244d91;border-radius:11px;padding:11px 13px;font-size:12px}
+.actions{display:block;margin-top:18px}
+.submit-big{width:100%;min-height:48px;font-size:14px}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:10px;font-weight:700;white-space:nowrap;background:#f0f3f8;color:#526078;line-height:1.5}
+.badge.green{background:#e5f6ec;color:#166534}.badge.red{background:#fdecec;color:#b4232b}.badge.yellow{background:#fff3d6;color:#946200}.badge.blue{background:#eaf1fd;color:#1d5fd6}
+.records{display:flex;flex-direction:column;gap:10px}
+.record{border:1px solid #e8edf4;border-radius:12px;padding:14px;overflow-wrap:anywhere;background:#fff;font-size:13px}
+.record-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.record-head>div:first-child{min-width:0}
+.record h4{margin:0;font-size:13px;line-height:1.45;font-weight:700;color:var(--navy)}
+.record .meta{font-size:11px;color:#64748b;margin-bottom:4px}
+.record p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.record .badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.record-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid #f0f3f7;flex-wrap:wrap}
+.escalation{border-left:3px solid #dc3d43}
+.empty{text-align:center;padding:26px 12px;color:#64748b;border:1px dashed #dce3ee;border-radius:12px;background:#fafbfd;font-size:12px}
+.empty-icon{width:42px;height:42px;border-radius:12px;background:#edf2f9;color:#71829b;display:grid;place-items:center;margin:0 auto 10px}
+.empty-icon svg{width:21px;height:21px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{border:1px solid #dce3ee;background:#fff;color:var(--slate);border-radius:999px;padding:7px 12px;font-size:11px;font-weight:650}
+.filters button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.bar{height:6px;background:#edf1f6;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar>span{display:block;height:100%;background:var(--blue);border-radius:99px}
+.finding{margin-bottom:14px}.finding:last-child{margin-bottom:0}
+.finding-head{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:#334563;padding:4px 0}
+details[open]>summary{margin-bottom:12px}
+.noc{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 20px}
+dialog{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px,calc(100% - 24px));max-height:90vh;box-shadow:0 24px 70px rgba(15,36,66,.3);color:var(--text)}
+dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
+.dialog-inner{padding:22px}
+#toasts{position:fixed;right:20px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:min(420px,calc(100vw - 32px));pointer-events:none}
+.toast{display:flex;align-items:flex-start;gap:10px;padding:13px 16px;border-radius:12px;color:var(--navy);background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);box-shadow:0 10px 30px rgba(15,36,66,.16);font-size:13px;font-weight:600;pointer-events:auto;animation:toast-in .18s ease-out;overflow-wrap:anywhere}
+.toast.success{border-left-color:#16a05a}.toast.error{border-left-color:#dc3d43}
+#loading{position:fixed;inset:0;background:rgba(15,36,66,.22);backdrop-filter:blur(2px);z-index:90;display:flex;align-items:center;justify-content:center}
+.loading-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 22px;display:flex;align-items:center;gap:12px;font-weight:650;box-shadow:0 10px 30px rgba(15,36,66,.15)}
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid #dbe3ef;border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;flex:none}
+.primary .spinner{border-color:rgba(255,255,255,.4);border-top-color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.footer{text-align:center;color:#7b8799;font-size:11px;margin-top:28px}
+.error-panel{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:14px;border-radius:12px;margin-bottom:16px}
+
+@media(min-width:900px) and (max-width:1199px){
+ .kpi{padding:13px}
+ .kpi-top{align-items:flex-start;flex-direction:column-reverse}
+ .kpi .value{font-size:29px}
+ .sidebar{width:216px;padding-left:12px;padding-right:12px}
+ .app-main{margin-left:216px}
+ .topbar{padding:14px 18px;flex-wrap:wrap}
+ .wrap{padding:18px}
+ .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .form-grid,.checks{grid-template-columns:minmax(0,1fr)}
+ .card{padding:16px}
+ .period label{display:none}
+}
+@media(max-width:899px){
+ .sidebar{display:contents}
+ .sidebar-brand,.sidebar-links,.nav-label,.sidebar-foot{display:none}
+ .app-main{margin-left:0}
+ .mobile-top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));min-height:60px;box-shadow:0 2px 8px rgba(15,36,66,.12)}
+ .mobile-brand{display:flex;align-items:center;gap:10px;min-width:0}
+ .mobile-brand img{display:block;width:132px;height:auto;flex:none}
+ .mobile-brand span{border-left:1px solid rgba(255,255,255,.22);padding-left:10px;font-size:12px;font-weight:700;white-space:nowrap}
+ .mobile-top .btn{background:var(--navy2);border-color:#294568;color:#fff;min-height:40px;min-width:40px;padding:8px 10px;font-size:12px}
+ .nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px rgba(15,36,66,.07)}
+ .nav-inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:4px 6px}
+ .nav button,.nav button:hover{flex-direction:column;justify-content:center;gap:3px;padding:7px 2px;min-height:58px;font-size:11px;color:#64748b;background:transparent;text-align:center;border-radius:10px}
+ .nav button.active,.nav button.active:hover{color:var(--blue);background:#edf3ff;box-shadow:none}
+ .nav svg{width:21px;height:21px}
+ .desktop-label{display:none}.mobile-label{display:inline}
+ .topbar{position:static;background:transparent;border:0;padding:18px 14px 0;flex-wrap:wrap;gap:10px;backdrop-filter:none}
+ #refreshBtn{display:none}
+ h1{font-size:21px}
+ .top-actions{width:100%}
+ .top-actions:has(.period[hidden]){display:none}
+ .period{width:100%}
+ .period input{flex:1;width:auto}
+ .wrap{padding:12px 14px calc(100px + env(safe-area-inset-bottom))}
+ .page-desc{margin-bottom:14px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .kpi{padding:13px}
+ .kpi .value{font-size:29px;margin:10px 0}
+ .grid2,.module,.form-grid,.checks{grid-template-columns:minmax(0,1fr)}
+ .stack,.module{gap:14px}
+ .card{padding:16px}
+ .form-section{padding:12px}
+ .links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #toasts{bottom:calc(82px + env(safe-area-inset-bottom));left:14px;right:14px;max-width:none}
+}
+@media(min-width:600px) and (max-width:899px){
+ .form-grid,.checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .links{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:599px){
+ input,select,textarea{font-size:16px;min-height:46px}
+ .btn{min-height:44px}
+ .small{min-height:38px}
+ .segments label{min-height:42px}
+ .focus-chip{min-height:42px;padding:7px 11px}
+ .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .filters button{min-height:42px;padding:5px 2px;font-size:11px}
+ .record-foot .btn{width:100%}
+ .status-banner{align-items:stretch;flex-direction:column;padding:15px;gap:12px}
+ .status-banner .btn{width:100%}
+ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:92vh}
+ .dialog-inner{padding:16px}
+ .installer-table thead{display:none}
+ .installer-table,.installer-table tbody,.installer-table td{display:block;width:100%}
+ .installer-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .installer-table tr:last-child{border-bottom:0}
+ .installer-table td{padding:0;border:0}
+ .installer-table td:first-child,.installer-table td:last-child{grid-column:1/-1}
+ .installer-table td[data-label]::before{content:attr(data-label);display:block;color:#64748b;font-size:10px}
+}
+@media(max-width:350px){
+ .mobile-top{padding-left:10px;padding-right:10px;gap:6px}
+ .mobile-brand{gap:7px}
+ .mobile-brand img{width:108px}
+ .mobile-brand span{font-size:10px;padding-left:7px}
+ .mobile-top .btn span{display:none}
+ .topbar{padding-left:10px;padding-right:10px}
+ .wrap{padding-left:10px;padding-right:10px}
+ .card{padding:12px}
+ .form-section{padding:9px}
+ .kpis{grid-template-columns:minmax(0,1fr)}
+ .period{flex-wrap:wrap}
+ .period label{display:none}
+ .record-head{flex-wrap:wrap}
+ .record .badges{justify-content:flex-start}
+ .links{gap:7px}.link{padding:10px 8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.toast svg{width:18px;height:18px;margin-top:1px}
+.toast.success svg{color:#15803d}.toast.error svg{color:#dc3d43}
+#escalationDialog .field{grid-column:1/-1}
+.links{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-width:900px) and (max-width:1199px){.links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:600px) and (max-width:899px){.links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:599px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}.links .link:last-child:nth-child(odd){grid-column:1/-1}}
+.link svg{width:14px;height:14px;color:#71829b}
+@media(min-width:900px) and (max-width:1199px){
+ .module .form-section .checks{grid-template-columns:minmax(0,1fr)}
+}
+
+.nav button{transition:none}
+.period input{width:190px;padding-left:10px;padding-right:8px}
+#f-logs .choice:has(input[name="Cek_Log_NOC_Catur"]){grid-column:1/-1}
+.segments label{overflow-wrap:normal;word-break:normal}
+.status-banner>.badge{align-self:flex-start}
+@media(min-width:900px){
+ .status-banner>.badge{align-self:center}
+ .topbar{padding-top:12px;padding-bottom:12px}
+ .wrap{padding-top:18px}
+ .page-desc{margin-bottom:12px}
+ #view-dashboard{gap:14px}
+}
+@media(max-width:899px){
+ #view-dashboard>.status-banner{order:0}
+ #view-dashboard>.kpis{order:1}
+ #view-dashboard>.dashboard-quick{order:2}
+ #view-dashboard>.grid2{order:3}
+ #view-dashboard>.noc{order:4}
+ #view-dashboard>.stack{order:5}
+ .mobile-brand img{width:158px}
+ .mobile-brand span{font-size:12px}
+ .topbar{padding-bottom:0}
+ .kpi-top{align-items:flex-start}
+}
+@media(max-width:350px){
+ .mobile-brand img{width:128px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .kpi{padding:10px}
+ .kpi-top{flex-direction:column-reverse;gap:6px}
+ .kpi .value{font-size:27px}
+ .period input{width:auto;flex:1;min-width:0}
+}
+@media(min-width:900px) and (max-width:1199px){
+ .period input{width:180px}
+}
+#f-logs .choice:has(input[name="Cek_Antrean_295ERP"]){grid-column:1/-1}
+</style>
+</head>
+<body>
+<aside class="sidebar" aria-label="Menu aplikasi">
+ <div class="sidebar-brand">
+  <img class="brand-logo" data-brand-logo width="393" height="80" alt="295 Technology Solution">
+  <div class="sidebar-title">SPV Teknis</div>
+  <div class="sidebar-sub">Kontrol harian &amp; pengawasan teknis</div>
+ </div>
+ <div class="nav-label">Menu Utama</div>
+ <nav class="nav" aria-label="Navigasi utama"><div class="nav-inner" id="nav"></div></nav>
+ <div class="sidebar-links">
+  <h3>Tautan Cepat</h3>
+  <div id="sidebarLinks"></div>
+ </div>
+ <div class="sidebar-foot">295 Technology Solution</div>
+</aside>
+<div class="app-main">
+<header class="mobile-top">
+ <div class="mobile-brand"><img data-brand-logo width="393" height="80" alt="295 Technology Solution"><span>SPV Teknis</span></div>
+ <button type="button" class="btn" id="mobileRefreshBtn" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg><span>Refresh</span></button>
+</header>
+<header class="topbar">
+ <div class="page-heading">
+  <h1 id="pageTitle">Dashboard</h1>
+  <div class="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="todayDate"></span></div>
+ </div>
+ <div class="top-actions">
+  <div class="period" id="periodControls">
+   <label for="periodInput">Periode</label>
+   <input type="month" id="periodInput" aria-label="Periode">
+   <button type="button" class="btn secondary small" id="currentMonth">Bulan Ini</button>
+  </div>
+  <button type="button" class="btn secondary" id="refreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg>Refresh</button>
+ </div>
+</header>
+<main class="wrap">
+ <p class="page-desc" id="pageDesc">Ringkasan kontrol teknis bulanan.</p>
+ <div id="errorPanel" class="error-panel" hidden></div>
+
+ <section id="view-dashboard" class="stack">
+  <div id="todayStatus" class="status-banner pending" aria-live="polite"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+   <div class="card">
+    <div class="card-head"><div><h3>Eskalasi Terbuka</h3><p class="muted">Kendala yang membutuhkan keputusan Manajer, semua periode.</p></div></div>
+    <div class="records" id="escalations"></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><div><h3>Gangguan Site Aktif</h3><p class="muted">Open dan On Progress, semua periode.</p></div><button type="button" class="btn secondary small" data-go="tickets">Lihat Semua</button></div>
+    <div class="records" id="openTickets"></div>
+   </div>
+  </div>
+  <div class="card noc" id="latestNoc"></div>
+  <div class="stack">
+   <div class="card">
+    <div class="card-head"><div><h3>Ringkasan QC per Installer</h3><p class="muted" id="installerPeriod"></p></div></div>
+    <div class="table-wrap"><table class="installer-table"><thead><tr><th>Installer</th><th>Total QC</th><th>Lulus</th><th>Revisi</th><th>Rata-rata</th><th>Temuan Terbanyak</th></tr></thead><tbody id="installerRows"></tbody></table></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><div><h3>Pola Temuan / Kesalahan Terbanyak</h3><p class="muted">Berdasarkan verifikasi QC pada periode terpilih.</p></div></div>
+    <div id="findings"></div>
+   </div>
+  </div>
+  <div class="card dashboard-quick">
+   <div class="card-head"><div><h3>Tautan Cepat</h3><p class="muted">Sistem pendukung pekerjaan SPV Teknis.</p></div></div>
+   <div class="links" id="quickLinks"></div>
+  </div>
+ </section>
+
+ <section id="view-logs" class="module" hidden><div class="card" id="form-logs"></div><div class="card" id="history-logs"></div></section>
+ <section id="view-qcs" class="module" hidden><div class="card" id="form-qcs"></div><div class="card" id="history-qcs"></div></section>
+ <section id="view-tickets" class="module" hidden><div class="card" id="form-tickets"></div><div class="card" id="history-tickets"></div></section>
+ <div class="footer">Aplikasi SPV Teknis — 295 Technology Solution · Waktu Indonesia Barat (WIB)</div>
+</main>
+</div>
+
+<dialog id="ticketDialog" aria-labelledby="dialogTitle">
+ <div class="dialog-inner">
+  <div class="card-head"><div><h3 id="dialogTitle">Update / Tutup Tiket</h3><p class="muted" id="dialogMeta"></p></div><button type="button" class="btn secondary small" data-close="ticketDialog">Tutup</button></div>
+  <form id="ticketUpdateForm">
+   <div class="form-grid">
+    <input type="hidden" name="id">
+    <div class="field full"><label for="upStatus">Status Baru</label><select id="upStatus" name="status"><option>Open</option><option>On Progress</option><option>Selesai</option></select></div>
+    <div class="field full"><label for="upRoot">Kategori Akar Masalah</label><select id="upRoot" name="root" required></select></div>
+    <div class="field full"><label for="upAction">Tindakan</label><textarea id="upAction" name="action" maxlength="5000"></textarea></div>
+    <div class="field full"><label for="upDate">Tanggal Selesai</label><input id="upDate" type="date" name="date"></div>
+   </div>
+   <div class="actions"><button type="submit" class="btn primary submit-big">Simpan Perubahan</button></div>
+  </form>
+ </div>
+</dialog>
+
+<dialog id="escalationDialog" aria-labelledby="escTitle">
+ <div class="dialog-inner">
+  <div class="card-head"><div><h3 id="escTitle">Keputusan Manajer</h3><p class="muted" id="escMeta"></p></div><button type="button" class="btn secondary small" data-close="escalationDialog">Tutup</button></div>
+  <form id="escalationForm">
+   <input type="hidden" name="id">
+   <div class="field"><label for="escNote">Keputusan / Catatan Manajer</label><textarea id="escNote" name="note" required maxlength="5000"></textarea><p class="hint">Eskalasi ditutup setelah keputusan disimpan.</p></div>
+   <div class="actions"><button type="submit" class="btn primary submit-big">Simpan Keputusan</button></div>
+  </form>
+ </div>
+</dialog>
+
+<div id="loading" hidden role="status" aria-live="polite"><div class="loading-box"><span class="spinner"></span><span id="loadingText">Memuat data…</span></div></div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+(function () {
+ 'use strict';
+ var state={data:null,tab:'dashboard',busy:false,ticketFilter:'Semua',ticketList:null,ticketTotal:0,ticketRequest:0};
+ var $=function(id){return document.getElementById(id);};
+ var pages={
+  dashboard:['Dashboard','Ringkasan kontrol teknis bulanan. Detail proyek tetap di Cicle.'],
+  logs:['Log Harian','Isi kontrol harian dalam 1–2 menit.'],
+  qcs:['Verifikasi QC','Verifikasi bukti Self-QC Visual Installer 2027.'],
+  tickets:['Gangguan Site','Laporkan gangguan site dan perbarui penanganannya.']
+ };
+ var icons={
+  dashboard:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  logs:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+  qcs:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  tickets:'<path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5M12 17h.01"/>'
+ };
+ var saveFunctions={logs:'saveLogHarian',qcs:'saveQcInstalasi',tickets:'saveTiketTroubleshooting'};
+ var evidence=[
+  ['Video_Jalur','Video Jalur','Landscape 30–90 detik: panel → conduit/kabel → sambungan → perangkat.'],
+  ['Foto_Before','Foto Before',''],
+  ['Foto_After_Wide','Foto After Wide',''],
+  ['Foto_Panel_Label','Close-up Panel & Label',''],
+  ['Foto_Perangkat','Close-up Perangkat',''],
+  ['Foto_UjiFungsi_BAST','Uji Fungsi + BAST','']
+ ];
+
+ function svg(name){
+  var paths={
+   check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+   inbox:'<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6l2-8z"/>',
+   alert:'<path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5M12 17h.01"/>',
+   external:'<path d="M7 17L17 7M7 7h10v10"/>',
+   message:'<path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.5-5A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 16h.01"/>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||icons[name]||paths.inbox)+'</svg>';
+ }
+ function escapeHtml(v){
+  if(v===null||v===undefined)return '';
+  return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+ }
+ var e=escapeHtml;
+ function safeUrl(v){var s=String(v||'').trim();return /^https?:\/\/[^\s]+$/i.test(s)?s:'';}
+ function link(v,label){var u=safeUrl(v);return u?'<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(label)+' ↗</a>':'';}
+ function badge(v,force){
+  var s=String(v===null||v===undefined?'':v);
+  if(!s)return '';
+  var cls=force||'';
+  if(!force){
+   if(['Lulus','Selesai','OK','Lengkap','Tepat Waktu'].indexOf(s)!==-1)cls='green';
+   else if(['Revisi','Kosong','Tinggi','Eskalasi Terbuka'].indexOf(s)!==-1)cls='red';
+   else if(['Open','Belum','Belum Dicek','Sedang','Terlambat'].indexOf(s)!==-1)cls='yellow';
+   else if(s==='On Progress')cls='blue';
+  }
+  return '<span class="badge '+cls+'">'+e(s)+'</span>';
+ }
+ function num(v){
+  if(v===''||v===null||v===undefined)return '–';
+  var n=Number(v);return isFinite(n)?n.toLocaleString('id-ID',{maximumFractionDigits:1}):e(v);
+ }
+ function dateLabel(v){
+  var s=String(v||'');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  var m=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  return Number(s.slice(8,10))+' '+m[Number(s.slice(5,7))-1]+' '+s.slice(0,4);
+ }
+ function periodLabel(p){
+  var m=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  return /^\d{4}-\d{2}$/.test(p||'')?m[Number(p.slice(5,7))-1]+' '+p.slice(0,4):String(p||'');
+ }
+ function empty(msg){return '<div class="empty"><div class="empty-icon">'+svg('inbox')+'</div>'+e(msg||'Belum ada data.')+'</div>';}
+ function para(label,v){return v===''||v===null||v===undefined?'':'<p><strong>'+e(label)+':</strong> '+e(v)+'</p>';}
+
+ function toast(message,type){
+  var c=$('toasts'),dialog=document.querySelector('dialog[open]');
+  var target=dialog||document.body;
+  if(c.parentNode!==target)target.appendChild(c);
+  var el=document.createElement('div');
+  el.className='toast '+(type||'');el.innerHTML=svg(type==='error'?'alert':'check');var text=document.createElement('span');text.textContent=message;el.appendChild(text);c.appendChild(el);
+  setTimeout(function(){el.remove();},type==='error'?6500:4000);
+ }
+ function setBusy(b,msg){
+  state.busy=b;$('loading').hidden=!b;$('loadingText').textContent=msg||'Memuat data…';
+  document.querySelectorAll('button[type="submit"]').forEach(function(x){x.disabled=b;});
+  ['refreshBtn','mobileRefreshBtn','periodInput','currentMonth'].forEach(function(id){$(id).disabled=b;});
+ }
+ var API_URL='https://script.google.com/macros/s/AKfycbzxNe2y8jr7zn0Vcc2SYVY_8dcvpForyV0l5EyfFyONTjb1RCyKAM6tEjmjFCTh6sZdTA/exec';
+ function apiRequest(fnName,args){
+  switch(fnName){
+   case 'getAppBootstrap':return {action:'bootstrap',payload:{period:args[0]||''}};
+   case 'getTiketList':return {action:'tickets',payload:{status:args[0]||'Semua'}};
+   case 'saveLogHarian':
+   case 'saveQcInstalasi':
+   case 'saveTiketTroubleshooting':return {action:fnName,payload:args[0]};
+   case 'saveCatatanManajer':return {action:fnName,payload:{idLog:args[0],catatan:args[1]}};
+   case 'updateStatusTiket':return {action:fnName,payload:{idTiket:args[0],statusBaru:args[1],akarMasalah:args[2],tindakan:args[3],tglSelesai:args[4]}};
+   default:throw new Error('Fungsi tidak dikenal: '+fnName);
+  }
+ }
+ function callServer(fnName,args){
+  args=args||[];
+  if(window.google&&google.script&&google.script.run){
+   return new Promise(function(resolve,reject){
+    var runner=google.script.run.withSuccessHandler(function(res){
+     if(res&&res.ok)resolve(res.data);else reject(new Error(res&&res.error?res.error:'Server tidak memberikan respons yang valid.'));
+    }).withFailureHandler(function(err){
+     reject(new Error('Gagal menghubungi server. '+(err&&err.message?err.message:'Periksa koneksi internet lalu coba lagi.')));
+    });
+    try{runner[fnName].apply(runner,args);}catch(err){reject(err);}
+   });
+  }
+  return Promise.resolve().then(async function(){
+   var request=apiRequest(fnName,args),response;
+   try{
+    response=await fetch(API_URL,{
+     method:'POST',
+     credentials:'omit',
+     redirect:'follow',
+     headers:{'Content-Type':'text/plain;charset=utf-8'},
+     body:JSON.stringify(request)
+    });
+   }catch(err){
+    throw new Error('Gagal menghubungi server. Periksa koneksi internet, lalu muat ulang data untuk memastikan apakah perubahan sudah tersimpan.');
+   }
+   var res;
+   try{res=await response.json();}
+   catch(err){throw new Error('Server tidak memberikan respons JSON yang valid. Pastikan Apps Script v1.3 sudah di-deploy dan dapat diakses.');}
+   if(res&&res.ok===false)throw new Error(res.error||'Server menolak permintaan.');
+   if(!response.ok)throw new Error('Server mengembalikan kesalahan HTTP '+response.status+'.');
+   if(!res||res.ok!==true)throw new Error('Server tidak memberikan respons yang valid.');
+   return res.data;
+  });
+ }
+ function call(name){
+  return callServer(name,Array.prototype.slice.call(arguments,1));
+ }
+ function navigate(tab){
+  if(!pages[tab])return;
+  state.tab=tab;
+  Object.keys(pages).forEach(function(k){$('view-'+k).hidden=k!==tab;});
+  document.querySelectorAll('#nav button').forEach(function(b){
+   var active=b.dataset.tab===tab;b.classList.toggle('active',active);
+   if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  $('pageTitle').textContent=pages[tab][0];$('pageDesc').textContent=pages[tab][1];
+  $('periodControls').hidden=tab!=='dashboard';
+  window.scrollTo(0,0);
+ }
+
+ function optionsHtml(options,selected,placeholder){
+  var out=placeholder!==undefined?'<option value="">'+e(placeholder)+'</option>':'';
+  return out+options.map(function(o){
+   var v=typeof o==='object'?o.value:o,l=typeof o==='object'?o.label:o;
+   return '<option value="'+e(v)+'"'+(String(v)===String(selected)?' selected':'')+'>'+e(l)+'</option>';
+  }).join('');
+ }
+ function field(key,name,label,type,opts){
+  opts=opts||{};
+  var id=key+'_'+name;
+  var attrs=' id="'+id+'" name="'+name+'"'+(opts.required?' required':'');
+  var control;
+  if(type==='select')control='<select'+attrs+'>'+optionsHtml(opts.options||[],opts.value===undefined?'':opts.value,opts.placeholder)+'</select>';
+  else if(type==='textarea')control='<textarea'+attrs+' maxlength="5000" rows="2" placeholder="'+e(opts.placeholder||'')+'"></textarea>';
+  else control='<input type="'+type+'"'+attrs+(type==='number'?' min="0" max="100" step="0.1" inputmode="decimal"':'')+(type==='text'?' maxlength="5000"':'')+(opts.list?' list="'+opts.list+'"':'')+' value="'+e(opts.value===undefined?'':opts.value)+'" placeholder="'+e(opts.placeholder||'')+'">';
+  return '<div class="field'+(opts.full?' full':'')+'"><label for="'+id+'">'+e(label)+(opts.required?' <span class="req">*</span>':'')+'</label>'+control+(opts.hint?'<p class="hint">'+e(opts.hint)+'</p>':'')+'</div>';
+ }
+ function choice(key,name,label,options,selected,opts){
+  opts=opts||{};
+  return '<fieldset class="choice'+(opts.full?' full':'')+(opts.className?' '+opts.className:'')+'"><legend>'+e(label)+(opts.required?' <span class="req">*</span>':'')+'</legend>'+
+   (opts.hint?'<p class="hint" style="margin-bottom:7px">'+e(opts.hint)+'</p>':'')+
+   '<div class="segments" style="--n:'+options.length+'">'+options.map(function(v,i){
+    var id=key+'_'+name+'_'+i;
+    return '<input type="radio" id="'+id+'" name="'+name+'" value="'+e(v)+'"'+(v===selected?' checked':'')+(opts.required?' required':'')+'><label for="'+id+'">'+e(v)+'</label>';
+   }).join('')+'</div></fieldset>';
+ }
+
+ function buildForms(){
+  var d=state.data,o=d.options,m=d.master,forms={};
+  function section(n,title,content,extra){
+   return '<section class="form-section"><div class="form-section-head"><h4 class="form-section-title"><span class="step">'+n+'</span>'+e(title)+'</h4>'+(extra||'')+'</div>'+content+'</section>';
+  }
+  forms.logs=
+   '<div class="notice full" id="logNotice"></div>'+
+   section(1,'Checklist Pengawasan','<div class="checks">'+
+   choice('logs','Cek_Cicle_Proyek','Cek Cicle Proyek',o.yesNo,'',{required:true})+
+   choice('logs','Cek_SelfQC_Installer','Cek Self-QC Installer',o.yesNo,'',{required:true})+
+   choice('logs','Cek_Log_NOC_Catur','Cek Log NOC Catur',o.noc,'',{required:true})+
+   choice('logs','Cek_Antrean_295ERP','Cek Antrean 295ERP',o.yesNo,'',{required:true})+
+   '</div>')+
+   section(2,'Fokus Kerja Utama','<fieldset class="focus-group" id="focusGroup" aria-describedby="focusHint"><legend class="sr-only">Fokus Kerja Utama (wajib)</legend><p class="hint" id="focusHint">Wajib memilih minimal 1 aktivitas. Bisa pilih lebih dari 1.</p><div class="focus-chips">'+
+   o.focus.map(function(v){return '<button type="button" class="focus-chip" data-focus="'+e(v)+'" aria-pressed="false">'+svg('check')+'<span>'+e(v)+'</span></button>';}).join('')+
+   '</div><p class="focus-error" id="focusError" role="alert" hidden>Pilih minimal 1 aktivitas Fokus Kerja Utama.</p></fieldset>','<span class="focus-count" id="focusCount" aria-live="polite">0 dipilih</span>')+
+   section(3,'Eskalasi & Rencana Besok','<div class="form-grid">'+
+   choice('logs','Butuh_Eskalasi_Manajer','Butuh Eskalasi Manajer?',o.yesNo,'Tidak',{required:true,full:true,className:'escalation-choice'})+
+   '<div class="full" id="escalationField" hidden>'+field('logs','Kendala_Eskalasi','Kendala untuk Manajer','textarea',{placeholder:'Tuliskan kendala dan keputusan yang dibutuhkan'})+'</div>'+
+   field('logs','Rencana_Besok','Rencana Besok','textarea',{required:true,full:true,placeholder:'Tuliskan rencana singkat untuk besok'})+'</div>');
+
+  forms.qcs=
+   '<div class="notice full">SOP/OPS-TEK/295/001/2027 — Wajib 1 video jalur dan 5 foto. Lulus jika 6 bukti OK dan skor minimal 80.</div>'+
+   field('qcs','Nama_Installer','Nama Installer','select',{required:true,options:d.installers.map(function(i){return i.name;}),placeholder:'Pilih installer'})+
+   field('qcs','Tanggal','Tanggal','date',{required:true,value:d.today})+
+   field('qcs','Nama_Proyek_Site','Nama Proyek / Site','text',{required:true,full:true})+
+   field('qcs','Link_Kartu_Cicle','Link Kartu Cicle','url',{required:true,full:true,placeholder:'https://...',hint:'Detail proyek tetap dicatat di kartu Cicle.'})+
+   '<div class="field full"><div class="record-head"><span class="field-label">6 Bukti Wajib</span><button type="button" class="btn secondary small" id="allEvidence">Semua OK</button></div><div class="checks">'+
+   evidence.map(function(x){return choice('qcs',x[0],x[1],o.evidence,'Belum',{hint:x[2],required:true});}).join('')+'</div></div>'+
+   field('qcs','Skor_QC','Skor QC (0–100)','number',{required:true,placeholder:'Contoh: 85'})+
+   field('qcs','Kategori_Temuan','Kategori Temuan','select',{required:true,options:m.findings,value:'Tidak Ada'})+
+   '<div class="full"><div class="preview" id="qcPreview" aria-live="polite"></div></div>'+
+   field('qcs','Catatan_SPV','Catatan SPV','textarea',{full:true,placeholder:'Catatan singkat, jika diperlukan'});
+
+  var pics=['Huda'].concat(d.installers.map(function(i){return i.name;}),['Catur Nugroho']);
+  forms.tickets=
+   field('tickets','Site_Klien','Site Klien','text',{required:true,full:true,placeholder:'Nama klien / lokasi'})+
+   field('tickets','Sistem','Sistem','select',{required:true,options:d.systems,placeholder:'Pilih sistem'})+
+   field('tickets','Prioritas','Prioritas','select',{required:true,options:o.priorities,value:'Sedang'})+
+   field('tickets','Keluhan','Keluhan','textarea',{required:true,full:true,placeholder:'Jelaskan gangguan secara singkat'})+
+   field('tickets','PIC','PIC','text',{required:true,value:'Huda',list:'picList'})+
+   field('tickets','Tanggal_Lapor','Tanggal Lapor','date',{required:true,value:d.today})+
+   '<datalist id="picList">'+pics.map(function(p){return '<option value="'+e(p)+'"></option>';}).join('')+'</datalist>'+
+   '<details class="full"><summary>Tambah detail penanganan (opsional)</summary><div class="form-grid">'+
+   field('tickets','Kategori_Akar_Masalah','Kategori Akar Masalah','select',{full:true,options:m.rootCauses,value:'Belum Dianalisis'})+
+   field('tickets','Tindakan','Tindakan','textarea',{full:true})+
+   field('tickets','Link_Bukti','Link Bukti','url',{full:true,placeholder:'https://...'})+
+   '</div></details>';
+
+  var titles={logs:'Log Harian SPV',qcs:'Verifikasi QC Instalasi',tickets:'Lapor Gangguan Baru'};
+  var buttons={logs:'Simpan Log Harian',qcs:'Simpan Verifikasi QC',tickets:'Simpan Gangguan'};
+  Object.keys(forms).forEach(function(key){
+   $('form-'+key).innerHTML='<div class="card-head"><div><h3>'+titles[key]+'</h3><p class="muted">Kolom bertanda * wajib diisi.</p></div></div>'+
+    '<form id="f-'+key+'"><div class="form-grid">'+forms[key]+'</div><div class="actions"><button type="submit" class="btn primary submit-big" data-label="'+buttons[key]+'">'+buttons[key]+'</button></div></form>';
+   var f=$('f-'+key);
+   f.addEventListener('submit',function(ev){ev.preventDefault();submitForm(key,f);});
+   f.addEventListener('input',updatePreviews);
+   f.addEventListener('change',updatePreviews);
+   f.addEventListener('reset',function(){setTimeout(updatePreviews,0);});
+  });
+  $('focusGroup').addEventListener('click',function(ev){
+   var chip=ev.target.closest('[data-focus]');
+   if(!chip||state.busy)return;
+   chip.setAttribute('aria-pressed',chip.getAttribute('aria-pressed')==='true'?'false':'true');
+   syncFocus(false);
+  });
+  $('f-logs').addEventListener('reset',function(){
+   document.querySelectorAll('#focusGroup [data-focus]').forEach(function(chip){chip.setAttribute('aria-pressed','false');});
+   syncFocus(false);
+  });
+
+  $('allEvidence').addEventListener('click',function(){
+   document.querySelectorAll('#f-qcs input[type="radio"][value="OK"]').forEach(function(r){r.checked=true;});
+   updatePreviews();
+  });
+  updatePreviews();
+ }
+
+  function selectedFocus(){
+   return Array.from(document.querySelectorAll('#focusGroup [data-focus][aria-pressed="true"]')).map(function(b){return b.dataset.focus;});
+  }
+  function syncFocus(showError){
+   var group=$('focusGroup');if(!group)return;
+   var n=selectedFocus().length;
+   $('focusCount').textContent=n+' dipilih';
+   $('focusCount').classList.toggle('has-selection',n>0);
+   var invalid=!!showError&&n===0;
+   group.classList.toggle('invalid',invalid);
+   $('focusError').hidden=!invalid;
+  }
+ function updatePreviews(){
+  var l=$('f-logs');if(!l)return;
+  var esc=l.querySelector('input[name="Butuh_Eskalasi_Manajer"]:checked');
+  var needs=!!esc&&esc.value==='Ya';
+  $('escalationField').hidden=!needs;
+  l.elements.Kendala_Eskalasi.required=needs;
+
+  var q=$('f-qcs');
+  var ok=evidence.filter(function(x){var s=q.querySelector('input[name="'+x[0]+'"]:checked');return s&&s.value==='OK';}).length;
+  var score=q.elements.Skor_QC.value,p=$('qcPreview');
+  if(score===''||!isFinite(Number(score))||Number(score)<0||Number(score)>100){
+   p.className='preview';p.innerHTML='<div><strong>Pratinjau Status QC</strong><p class="hint">Bukti OK: '+ok+'/6. Masukkan skor 0–100.</p></div>';
+  }else{
+   var pass=ok===6&&Number(score)>=80;
+   p.className='preview '+(pass?'green':'yellow');
+   p.innerHTML='<div><strong>Pratinjau Status QC</strong><p class="hint">Bukti OK: '+ok+'/6 · Skor: '+num(score)+'</p></div>'+badge(pass?'Lulus':'Revisi');
+  }
+ }
+
+ function focusTags(value){
+  var items=String(value||'').split(',').map(function(v){return v.trim();}).filter(Boolean);
+  return items.length?'<div class="focus-tags" aria-label="Fokus Kerja Utama">'+items.map(function(v){return '<span class="focus-tag">'+e(v)+'</span>';}).join('')+'</div>':'';
+ }
+ function record(id,meta,title,badges,body,foot,cls){
+  return '<article class="record '+(cls||'')+'"><div class="record-head"><div><div class="meta">'+e(id)+' · '+e(meta)+'</div><h4>'+e(title)+'</h4></div><div class="badges">'+(badges||'')+'</div></div>'+(body||'')+(foot?'<div class="record-foot">'+foot+'</div>':'')+'</article>';
+ }
+ function ageBadge(t){
+  if(t.Umur_Hari===''||t.Umur_Hari===null||t.Umur_Hari===undefined)return '';
+  var n=Number(t.Umur_Hari);
+  var cls=t.Status==='Selesai'?'green':n>=3?'red':n>=1?'yellow':'blue';
+  return badge(num(n)+' hari',cls);
+ }
+ function renderRecord(key,r){
+  if(key==='logs'){
+   var checks='<p><strong>Cicle:</strong> '+e(r.Cek_Cicle_Proyek)+' · <strong>Self-QC:</strong> '+e(r.Cek_SelfQC_Installer)+'</p>'+
+    '<p><strong>Log NOC Catur:</strong> '+badge(r.Cek_Log_NOC_Catur)+' · <strong>295ERP:</strong> '+e(r.Cek_Antrean_295ERP)+'</p>';
+   var badges=badge(r._tepatWaktu?'Tepat Waktu':'Terlambat');
+   if(r.Butuh_Eskalasi_Manajer==='Ya')badges+=r.Catatan_Manajer?badge('Eskalasi Ditanggapi','blue'):badge('Eskalasi Terbuka');
+   return record(r.ID_Log,dateLabel(r.Tanggal)+' · '+(r.Jam_Kirim||'–')+' WIB','Fokus Kerja Utama',badges,
+    focusTags(r.Fokus_Kerja_Utama)+'<p class="meta">PIC: '+e(r.PIC_SPV)+'</p>'+checks+para('Kendala',r.Kendala_Eskalasi)+para('Rencana besok',r.Rencana_Besok)+para('Keputusan Manajer',r.Catatan_Manajer));
+  }
+  if(key==='qcs'){
+   var missing=evidence.filter(function(x){return r[x[0]]!=='OK';}).map(function(x){return x[1]+' ('+(r[x[0]]||'Belum')+')';});
+   return record(r.ID_QC,dateLabel(r.Tanggal),r.Nama_Proyek_Site,badge(r.Status_QC),
+    '<p class="meta">'+e(r.Nama_Installer)+'</p><p><strong>Skor QC:</strong> '+num(r.Skor_QC)+' · <strong>Bukti:</strong> '+e(r.Kelengkapan_Bukti)+'</p>'+
+    para('Temuan',r.Kategori_Temuan)+para('Bukti perlu dilengkapi',missing.join(', '))+para('Catatan',r.Catatan_SPV),
+    link(r.Link_Kartu_Cicle,'Buka Kartu Cicle'));
+  }
+  return record(r.ID_Tiket,dateLabel(r.Tanggal_Lapor),r.Site_Klien,badge(r.Prioritas)+badge(r.Status)+ageBadge(r),
+   '<p class="meta">'+e(r.Sistem)+' · PIC: '+e(r.PIC)+'</p>'+para('Keluhan',r.Keluhan)+
+   para('Akar masalah',r.Kategori_Akar_Masalah)+para('Tindakan',r.Tindakan)+
+   para('Tanggal selesai',r.Tanggal_Selesai?dateLabel(r.Tanggal_Selesai):''),
+   '<span>'+link(r.Link_Bukti,'Lihat bukti')+'</span><button type="button" class="btn secondary small" data-ticket="'+e(r.ID_Tiket)+'">Update / Tutup Tiket</button>');
+ }
+ function kpi(label,value,detail,opts){
+  opts=opts||{};
+  var progress=opts.progress===undefined||opts.progress===null?'':'<div class="kpi-progress" aria-hidden="true"><span style="width:'+Math.max(0,Math.min(100,Number(opts.progress)||0))+'%"></span></div>';
+  return '<div class="kpi '+(opts.tone||'blue')+'"><div class="kpi-top"><div class="label">'+e(label)+'</div><div class="kpi-icon">'+svg(opts.icon||'dashboard')+'</div></div><div class="value">'+e(value)+'</div>'+progress+'<div class="detail"><span class="kpi-target">'+e(opts.target||'')+'</span>'+detail+'</div></div>';
+ }
+ function renderTodayDate(day){
+  var d=new Date(day+'T12:00:00+07:00');
+  $('todayDate').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'});
+ }
+ function activeTickets(){
+  var d=state.data,seen={},out=[];
+  (d.openTickets||[]).concat(d.tickets||[],state.progressTickets||[]).forEach(function(t){
+   var id=String(t.ID_Tiket);
+   if(!seen[id]&&(t.Status==='Open'||t.Status==='On Progress')){seen[id]=true;out.push(t);}
+  });
+  return out.sort(function(a,b){return (Number(b.Umur_Hari)||0)-(Number(a.Umur_Hari)||0);});
+ }
+ function renderActiveTickets(){
+  var list=activeTickets();
+  $('openTickets').innerHTML=list.length?list.map(function(t){return renderRecord('tickets',t);}).join(''):empty('Tidak ada gangguan site yang aktif.');
+ }
+
+ function renderData(){
+  var d=state.data,k=d.kpi;
+  $('periodInput').value=d.periode;
+  renderTodayDate(d.today);
+  var banner=$('todayStatus');
+  if(d.todayLog){
+   banner.className='status-banner done';
+   banner.innerHTML='<div class="banner-content"><div class="banner-icon">'+svg('check')+'</div><div><h2>Log Harian hari ini sudah diisi</h2><p>Dikirim pukul '+e(d.todayLog.Jam_Kirim||'–')+' WIB oleh '+e(d.todayLog.PIC_SPV||'Huda')+' · '+e(d.todayLog.ID_Log)+'</p></div></div>'+badge(d.todayLog._tepatWaktu?'Tepat Waktu':'Terlambat');
+  }else{
+   banner.className='status-banner pending';
+   banner.innerHTML='<div class="banner-content"><div class="banner-icon">'+svg('clock')+'</div><div><h2>Log Harian hari ini belum diisi</h2><p>Lengkapi kontrol harian sebelum pukul '+e(d.master.deadline)+' WIB.</p></div></div><button type="button" class="btn primary" data-go="logs">Isi Log Harian Sekarang</button>';
+  }
+  var logRate=k.logs.total?Number(k.logs.onTime)/Number(k.logs.total)*100:0;
+  $('kpis').innerHTML=
+   kpi('Disiplin Log Harian',k.logs.total,
+    e(k.logs.onTime+' dari '+k.logs.total+' log tepat waktu'),
+    {icon:'logs',tone:!k.logs.total?'blue':logRate>=100?'green':logRate>=75?'yellow':'red',progress:logRate,target:'Target kirim ≤ '+d.master.deadline+' WIB'})+
+   kpi('Rasio QC Lulus',k.qc.total?num(k.qc.passRate)+'%':'–',
+    e(k.qc.passed+' Lulus · '+k.qc.revision+' Revisi · '+k.qc.total+' total')+'<br>'+
+    e('Lulus sekali jalan: '+(k.qc.total?num(k.qc.firstPassRate)+'%':'–'))+'<br>'+
+    e('Rata-rata skor: '+(k.qc.total?num(k.qc.average):'–')),
+    {icon:'qcs',tone:!k.qc.total?'blue':Number(k.qc.passRate)>=80?'green':Number(k.qc.passRate)>=60?'yellow':'red',progress:k.qc.total?k.qc.passRate:0,target:'Kriteria lulus: skor QC ≥ 80'})+
+   kpi('Gangguan Open',k.tickets.openAll,
+    e('Terlama: '+k.tickets.maxAge+' hari · Rata-rata: '+num(k.tickets.averageAge)+' hari')+'<br>'+
+    e('Umur dihitung dari seluruh gangguan aktif')+'<br>'+
+    e('Periode ini: '+k.tickets.open+' Open · '+k.tickets.progress+' On Progress · '+k.tickets.done+' Selesai'),
+    {icon:'tickets',tone:!Number(k.tickets.openAll)?'green':Number(k.tickets.maxAge)>=3?'red':'yellow',target:k.tickets.activeAll!==undefined?num(k.tickets.activeAll)+' gangguan aktif · target 0':'Target 0 gangguan terbuka'})+
+   kpi('Eskalasi Manajer',k.logs.escalationsOpen,
+    e('Eskalasi terbuka, semua periode')+'<br>'+e(k.logs.escalationsOpenPeriod+' eskalasi terbuka pada periode ini'),
+    {icon:'message',tone:Number(k.logs.escalationsOpen)?'red':'green',target:Number(k.logs.escalationsOpen)?'Menunggu keputusan Manajer':'Tidak ada keputusan tertunda'});
+
+  var noc=k.noc;
+  $('latestNoc').innerHTML='<div><h3>Status Cek NOC Terakhir</h3><p class="muted">'+(noc?e(dateLabel(noc.Tanggal)+' · '+(noc.Jam_Kirim||'–')+' WIB · '+noc.ID_Log):'Belum ada log harian.')+'</p></div><div>'+(noc?badge(noc.Cek_Log_NOC_Catur||'Belum Dicek'):'')+'</div>';
+
+  $('escalations').innerHTML=d.escalations.length?d.escalations.map(function(l){
+   return record(l.ID_Log,dateLabel(l.Tanggal),'Fokus Kerja Utama',badge('Eskalasi Terbuka'),
+    focusTags(l.Fokus_Kerja_Utama)+'<p>'+e(l.Kendala_Eskalasi)+'</p><p class="meta">PIC: '+e(l.PIC_SPV)+'</p>',
+    d.canRespondEscalation?'<button type="button" class="btn secondary small" data-escalation="'+e(l.ID_Log)+'">Beri Keputusan</button>':'','escalation');
+  }).join(''):empty('Tidak ada eskalasi yang menunggu keputusan Manajer.');
+
+  renderActiveTickets();
+
+  $('installerPeriod').textContent='Periode '+periodLabel(d.periode);
+  $('installerRows').innerHTML=d.installerSummary.map(function(i){
+   return '<tr><td><strong>'+e(i.name)+'</strong><small>'+e(i.role)+'</small></td>'+
+    '<td data-label="Total QC">'+num(i.total)+'</td><td data-label="Lulus">'+num(i.passed)+'</td><td data-label="Revisi">'+num(i.revision)+'</td>'+
+    '<td data-label="Rata-rata">'+ (i.total?num(i.average):'–')+'</td>'+
+    '<td data-label="Temuan Terbanyak">'+(i.topFinding?e(i.topFinding)+' ('+num(i.topFindingCount)+')':'–')+'</td></tr>';
+  }).join('');
+  var max=d.findings.length?d.findings[0].count:0;
+  $('findings').innerHTML=d.findings.length?d.findings.map(function(f){
+   return '<div class="finding"><div class="finding-head"><span>'+e(f.category)+'</span><strong>'+num(f.count)+'</strong></div><div class="bar"><span style="width:'+Math.round(f.count/max*100)+'%"></span></div></div>';
+  }).join(''):empty('Belum ada temuan pada periode ini.');
+
+  var quick=[[d.links.erp,'295ERP'],[d.links.podium,'Podium Installer'],[d.links.noc,'Log NOC'],[d.links.spreadsheet,'Google Sheet']];
+  function renderLinks(list,cls){
+   return list.map(function(l){
+    var u=safeUrl(l[0]);return u?'<a'+(cls?' class="'+cls+'"':'')+' href="'+e(u)+'" target="_blank" rel="noopener noreferrer"><span>'+e(l[1])+'</span>'+svg('external')+'</a>':'';
+   }).join('');
+  }
+  $('sidebarLinks').innerHTML=renderLinks(quick,'');
+  $('quickLinks').innerHTML=renderLinks(quick.concat([[d.links.kpiInstaller,'KPI Installer']]),'link');
+
+  $('logNotice').textContent='Tanggal '+dateLabel(d.today)+' · PIC Huda · Jam kirim dicatat otomatis oleh server (WIB).'+
+   (d.todayLog?' Log hari ini sudah tersimpan ('+d.todayLog.ID_Log+').':' Batas tepat waktu '+d.master.deadline+' WIB.');
+
+  ['logs','qcs'].forEach(function(key){
+   var list=d[key];
+   $('history-'+key).innerHTML='<div class="card-head"><div><h3>Riwayat '+e(pages[key][0])+'</h3><p class="muted">Menampilkan '+list.length+' dari '+d.counts[key]+' data (maksimal 50 terbaru)</p></div></div><div class="records">'+
+    (list.length?list.map(function(r){return renderRecord(key,r);}).join(''):empty())+'</div>';
+  });
+  renderTickets();
+ }
+
+ function renderTickets(){
+  var d=state.data;
+  var list=state.ticketFilter==='Semua'?d.tickets:(state.ticketList||[]);
+  var total=state.ticketFilter==='Semua'?d.counts.tickets:state.ticketTotal;
+  $('history-tickets').innerHTML='<div class="card-head"><div><h3>Daftar Gangguan Site</h3><p class="muted">Semua periode · Menampilkan '+list.length+' dari '+total+' tiket (maksimal 50 terbaru)</p></div></div>'+
+   '<div class="filters">'+['Semua','Open','On Progress','Selesai'].map(function(s){
+    return '<button type="button" data-filter="'+s+'" class="'+(state.ticketFilter===s?'active':'')+'" aria-pressed="'+(state.ticketFilter===s)+'">'+s+'</button>';
+   }).join('')+'</div><div class="records">'+(list.length?list.map(function(r){return renderRecord('tickets',r);}).join(''):empty('Belum ada tiket dengan status ini.'))+'</div>';
+ }
+ async function loadTickets(){
+  var filter=state.ticketFilter,request=++state.ticketRequest;
+  if(filter==='Semua'){state.ticketList=null;renderTickets();return;}
+  try{
+   var result=await call('getTiketList',filter);
+   if(request!==state.ticketRequest)return;
+   state.ticketList=result.tickets;state.ticketTotal=result.total;renderTickets();
+  }catch(err){
+   if(request!==state.ticketRequest)return;
+   state.ticketFilter='Semua';state.ticketList=null;renderTickets();toast(err.message,'error');
+  }
+ }
+ async function load(period){
+  var previous=state.data?state.data.periode:'';
+  setBusy(true,'Memuat data…');
+  try{
+   var data=await call('getAppBootstrap',period||'');
+   var first=!state.data;state.data=data;state.progressTickets=[];
+   if(first)buildForms();
+   renderData();
+   if(Number(data.kpi.tickets.activeAll||0)>activeTickets().length){
+    try{
+     var progress=await call('getTiketList','On Progress');
+     state.progressTickets=progress.tickets||[];
+     renderActiveTickets();
+    }catch(ignore){/* Data utama tetap ditampilkan jika daftar tambahan gagal dimuat. */}
+   }
+   if(state.ticketFilter!=='Semua')await loadTickets();
+   $('errorPanel').hidden=true;return true;
+  }catch(err){
+   if(previous)$('periodInput').value=previous;
+   $('errorPanel').hidden=false;$('errorPanel').textContent=err.message;
+   toast(err.message,'error');return false;
+  }finally{setBusy(false);}
+ }
+ async function submitForm(key,form){
+  if(state.busy)return;
+  if(key==='logs'&&!selectedFocus().length){
+   syncFocus(true);
+   toast('Pilih minimal 1 aktivitas Fokus Kerja Utama.','error');
+   var firstChip=$('focusGroup').querySelector('[data-focus]');
+   if(firstChip)firstChip.focus();
+   return;
+  }
+  if(!form.reportValidity())return;
+  var payload={};
+  new FormData(form).forEach(function(value,name){payload[name]=typeof value==='string'?value.trim():value;});
+  if(key==='logs')payload.Fokus_Kerja_Utama=selectedFocus();
+  var button=form.querySelector('button[type="submit"]');
+  setBusy(true,'Menyimpan data…');
+  button.innerHTML='<span class="spinner"></span> Menyimpan…';
+  var saved=null;
+  try{
+   saved=await call(saveFunctions[key],payload);
+   form.reset();
+   var details=form.querySelector('details');if(details)details.open=false;
+   updatePreviews();
+   toast('Data berhasil disimpan dengan ID '+saved.id+'.','success');
+  }catch(err){toast(err.message,'error');}
+  finally{button.textContent=button.dataset.label;setBusy(false);}
+  if(saved&&!(await load(state.data.periode)))toast('Data sudah tersimpan, tetapi tampilan belum diperbarui. Klik Muat Ulang.','error');
+ }
+
+ function openTicket(id){
+  var d=state.data;if(!d)return;
+  var t=d.tickets.concat(d.openTickets,state.ticketList||[],state.progressTickets||[]).filter(function(x){return String(x.ID_Tiket)===String(id);})[0];
+  if(!t){toast('Tiket tidak ditemukan. Muat ulang data.','error');return;}
+  var f=$('ticketUpdateForm');
+  f.elements.id.value=t.ID_Tiket;
+  f.elements.status.value=t.Status||'Open';
+  f.elements.root.innerHTML=optionsHtml(d.master.rootCauses,t.Kategori_Akar_Masalah||'Belum Dianalisis');
+  f.elements.action.value=t.Tindakan||'';
+  f.elements.date.value=t.Tanggal_Selesai||'';
+  f.elements.date.min=t.Tanggal_Lapor||'';
+  $('dialogTitle').textContent='Update / Tutup Tiket '+t.ID_Tiket;
+  $('dialogMeta').textContent=t.Site_Klien+' · '+t.Sistem+' · '+t.Keluhan;
+  syncTicketDialog();$('ticketDialog').showModal();
+ }
+ function syncTicketDialog(){
+  var f=$('ticketUpdateForm'),done=f.elements.status.value==='Selesai';
+  f.elements.action.required=done;f.elements.date.required=done;f.elements.date.disabled=!done;
+  if(done&&!f.elements.date.value)f.elements.date.value=state.data.today;
+ }
+ function closeDialog(id){
+  if(state.busy)return;
+  $(id).close();document.body.appendChild($('toasts'));
+ }
+ async function submitDialog(form,buttonText,fn,success){
+  if(state.busy||!form.reportValidity())return;
+  var button=form.querySelector('button[type="submit"]'),saved=false;
+  setBusy(true,'Menyimpan perubahan…');
+  button.innerHTML='<span class="spinner"></span> Menyimpan…';
+  try{
+   var result=await fn();saved=true;
+   form.closest('dialog').close();document.body.appendChild($('toasts'));
+   toast(success(result),'success');
+  }catch(err){toast(err.message,'error');}
+  finally{button.textContent=buttonText;setBusy(false);}
+  if(saved)await load(state.data.periode);
+ }
+ $('ticketUpdateForm').elements.status.addEventListener('change',syncTicketDialog);
+ $('ticketUpdateForm').addEventListener('submit',function(ev){
+  ev.preventDefault();var f=ev.currentTarget;
+  submitDialog(f,'Simpan Perubahan',function(){
+   return call('updateStatusTiket',f.elements.id.value,f.elements.status.value,f.elements.root.value,f.elements.action.value.trim(),f.elements.status.value==='Selesai'?f.elements.date.value:'');
+  },function(r){return 'Tiket '+r.id+' berhasil diperbarui.';});
+ });
+ $('escalationForm').addEventListener('submit',function(ev){
+  ev.preventDefault();var f=ev.currentTarget;
+  submitDialog(f,'Simpan Keputusan',function(){return call('saveCatatanManajer',f.elements.id.value,f.elements.note.value.trim());},
+   function(r){return 'Keputusan untuk '+r.id+' berhasil disimpan.';});
+ });
+ document.querySelectorAll('dialog').forEach(function(dlg){
+  dlg.addEventListener('cancel',function(ev){if(state.busy)ev.preventDefault();});
+  dlg.addEventListener('close',function(){document.body.appendChild($('toasts'));});
+ });
+
+ $('nav').innerHTML=Object.keys(pages).map(function(key){
+  return '<button type="button" data-tab="'+key+'"'+(key==='dashboard'?' class="active" aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[key]+'</svg><span class="desktop-label">'+e(pages[key][0])+'</span><span class="mobile-label">'+e({dashboard:'Dashboard',logs:'Log',qcs:'QC',tickets:'Gangguan'}[key])+'</span></button>';
+ }).join('');
+ document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-tab],[data-go],[data-ticket],[data-filter],[data-close],[data-escalation]');
+  if(!t)return;
+  if(t.dataset.tab){navigate(t.dataset.tab);return;}
+  if(t.dataset.go){navigate(t.dataset.go);return;}
+  if(t.dataset.ticket){openTicket(t.dataset.ticket);return;}
+  if(t.dataset.close){closeDialog(t.dataset.close);return;}
+  if(t.dataset.escalation){
+   var l=state.data.escalations.filter(function(x){return String(x.ID_Log)===t.dataset.escalation;})[0];
+   if(!l)return;
+   var f=$('escalationForm');f.reset();f.elements.id.value=l.ID_Log;
+   $('escMeta').textContent=l.ID_Log+' · '+l.Kendala_Eskalasi;
+   $('escalationDialog').showModal();return;
+  }
+  if(t.dataset.filter){
+   state.ticketFilter=t.dataset.filter;
+   if(state.ticketFilter!=='Semua'){state.ticketList=[];state.ticketTotal=0;}
+   loadTickets();
+  }
+ });
+ $('refreshBtn').addEventListener('click',function(){if(!state.busy)load(state.data?state.data.periode:'');});
+ $('mobileRefreshBtn').addEventListener('click',function(){$('refreshBtn').click();});
+ $('periodInput').addEventListener('change',function(){
+  var p=this.value;
+  if(!/^\d{4}-\d{2}$/.test(p)){toast('Pilih periode dengan format YYYY-MM.','error');return;}
+  if(!state.busy)load(p);
+ });
+ $('currentMonth').addEventListener('click',function(){
+  if(!state.busy)load(state.data?state.data.today.slice(0,7):new Date().toISOString().slice(0,10));
+ });
+ var brandLogo='data:image/png;base64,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';
+ document.querySelectorAll('[data-brand-logo]').forEach(function(img){img.src=brandLogo;});
+ renderTodayDate(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));
+ load('');
+})();
+</script>
+</body>
+</html>
