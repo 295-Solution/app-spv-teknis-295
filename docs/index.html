@@ -330,9 +330,53 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
  .period input{width:180px}
 }
 #f-logs .choice:has(input[name="Cek_Antrean_295ERP"]){grid-column:1/-1}
+
+body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:none!important}
+.login-screen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:linear-gradient(160deg,#0f2442 0%,#132c52 48%,#f3f6fb 48%,#f3f6fb 100%)}
+.login-card{width:100%;max-width:420px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:32px;box-shadow:0 18px 50px rgba(15,36,66,.14)}
+.login-logo{display:block;width:230px;max-width:100%;height:auto;margin:0 auto 28px}
+.login-heading{text-align:center;margin-bottom:24px}
+.login-heading h1{font-size:23px;margin-bottom:8px}
+.login-heading p{margin:0;color:#526078;font-size:13px}
+#loginForm{display:flex;flex-direction:column;gap:16px}
+#loginForm[hidden]{display:none}
+#loginPin{letter-spacing:.18em}
+.login-error{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:11px 12px;font-size:13px;margin:0 0 16px;overflow-wrap:anywhere}
+.login-note{text-align:center;color:#64748b;font-size:11px;margin:22px 0 0}
+#loginRetry{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+#loginRetry[hidden]{display:none}
+.sidebar-user{margin-top:16px;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.user-info{min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.user-info strong{font-size:12px;line-height:1.4;color:#fff}
+.user-info span{font-size:11px;color:#b4c4d9}
+.logout-btn{background:#132c52;color:#fff;border-color:#365174;min-height:34px;padding:5px 10px;font-size:11px;flex:none}
+.mobile-user{display:none}
+@media(max-width:899px){
+ .mobile-top{flex-wrap:wrap;padding-bottom:8px;row-gap:7px}
+ .mobile-user{display:flex;flex:0 0 100%;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:7px}
+ .mobile-user .user-info{flex-direction:row;align-items:center;gap:7px;flex-wrap:wrap}
+ .mobile-user .logout-btn{min-height:30px;padding:3px 10px}
+}
+@media(max-width:350px){.login-card{padding:22px 18px}.login-logo{width:200px}}
+@media(max-width:899px){.sidebar-user{display:none}}
 </style>
 </head>
 <body>
+<section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
+ <div class="login-card">
+  <img class="login-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYkAAABQCAMAAADbRXncAAABgFBMVEUAAAAeOV4gPGMAVVU0N2wdOV0eOV4eOV4eOV4eOV4eOmAAf38AAH8NOm8dOV0cOlsgO10APj4cOWACkt0iQGopKVMeOmAeOmAAAP8gO2IgO2IeOmABmuggO2IeOmAiNlohOmEjRmsgO2IAAFUgPGMeOmAgOV4XLVpVVVUgOV0RRVUAf78A//8Fhcs/Pz8nJ3RVVap/f38Af/8AmcwgOV4gOV4qVVUUWIwDjNUBk94jR0oAVaobRmUWVIUFhs4Gg8gAqv8gOl4kQmQqVXgAAD8AfwAKeLQCjtYAkdlJAAB/AH8fH18fL28fRGkAbZESYZoLaKIMb64Kd7cGfMAAj9kFg8wCk94Bld4AluEAl+YAqqoCoPE/Hx8iQGIhQGwhQGgiQWk6YnU/f3//AAD///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADHQPMJAAAAgHRSTlMA/f4DBkuw1nOS+AICDCwQLgQy/P8GS84BVHOq/rRtFS0K1AOQjm4MA00KBAFuBAcDAgIFlbQGG/GcCAMSIUzLA9YqCAQCJKgwDgIIECkHVBYpeiUwkV+mM14D/whLarfIDQQCAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB2+wtAAABAzSURBVHja7V3pgts2kgZJgAcIAiIjiaJknS31NZ44zjqe2ZyTZGZ2Z2bv+77f/xm2CrxAHZRExWm3o/pht9gECNaHKlR9VbIJucpVrvLhyMvw5csQ5eVVF08LxIGfr/KjS/QLkK+++uoXf/W/V2U8nYzI33yE8kuQF9/8loirSp5GQvLXH72o5S/Jv1x18jTyBfn6xUeVvPh78qurTp7KJv72oxqKF39yReLp5HffNJD42VUjTyOfkj81vdMfkz+66uSKxE8dib+7IvGeIPFPVyTek9jpt2bsdEXiKWOnXxpI/OMHgcTIOVGOztRl4HnPFeW1+It/++Zf6xz75z+xKFa0KFU4LcyPIE70gxNDg6//+R9+nsvXBRkrnGetXzpkJ0mmcgs6ONE8OzhQLmH3R3vGqKMPH0rj9qS6fajMaV7W58ezldfE7dunibfasBEh8WjfPMks9Q4NtDzPzxK4Kd4aFBP/+MP7jHySu9F75VW39wPyF5/+LJdPf1VYXjJbPGOLIDPbOk1QAasp23E9MYk3qdZ4y0CbB77CxzUOCeIff7jtl6Pue251u53t4EpJYD1n33SKMhpKDZavtjyUWtnH5+BwTxCRRiHBIfIcJEDVNRLsJ46EBsMng9oiaG+2sk8dyTeo/isSPwwSsLsDU52bPj8DxZU0PNQVicuQAH0+VLFKNOZnjjWgiA3VXpHogITFLbkY5UFjz+ZWZyhi4l6RuAgJy3aVyN2L28GiJLkicVEU21DPkNwjEKwLjLa8iy5G4oOLYs/I7Ew3ZAcOxXdvaPLw0C3devM9SBzN7Mj9Y5089htRwy4SwomjUmInJPWnKKJl2BeXv8/tuxpKweBFWM/vxCWXQ/MBtMjlHbqTXeWTUnNxtHowXm3QQjSO6dlsR8ANhdr4zqNRZJmaTN29U2WutwUGBF90GwnbP8p2hCTJ9rMdXWyiAeTAUVtz7ZPYpNL2k/W7PzdNF7fgIxVtkxwXmdVmwbkk4oZkBhB8ww6+dOKnpklxK9KraCDBTvGlg1ZHWyFxQ9ia1dBuFqSxNUDPKiKLElY/UCwYsxKg4Tp7kNFkKsMSDzZeJ2QEK46KIdkCNC1IEmT+ljqLSbOHsMI7qrZPxog/8yfsrmDB9a/GtAMrbpwK/VtUixGE9odEqcO8tpo1TEo7tyYSw5NI9Raq3UACfjR9Lriyhr9DDkyujStzZfe9fPeCx+33XXhV24pKWOFKAD7t1+PahQYD2N7ShjsN83FkWs85Q1UL4hiDYB0M3TyTeuqQ+n27P1Hnk+K04UwIFZFXfw5Ey35Fn8uMVJxbasc7DYlzafDRQILnLlFrYEPMg6gvifJh6bXWeo8QDpZIBKBnknDLnnynQr1KUJ+viJzayNnkB5+dgteUlZ/ViI18Xt0Bf6dKfEwYDLIMJDDs516Pjoqw1Z5GHZyUGKl6V6cwQWTx6hA+Nhhe07AgCH0+fodIgHfaBBsfHmi7bMbWwwH4U9+g6XugM9tLg9yFTZjagwQokOGaYjJEhkdN+sUQ110hjAuywFG1TSTggfM7vNTCR9MbhYBb5XNmG0XRsfQDegcmtdCAqlGHShGOrVUviKqR8AU9qijFeWP4u0OikD+DeXPb15o2OMsNPJcZe3GOv3eoFheRkBx1yX1KXmokZsQHIGblSwaoTrSJGglBQOt8+D/FoYoegMFIzqfS3I/asdifgX8CJwFgqS5vPRKqckegSjMpNK30sDCrceK/SySE40RxBPMm0V0cC0TCCGKUZ+n97uRB6Y2gBlJBjoR2bVyqMMxtAgJAV/M7jtB+mluvqIGE0OAVk0LgJFPk53x7x1uEMBNH554CIrJjbeueNpEY27vpV9vw115zwLu1CfSeliW1G9Y2wcY+ynhIJeecRoYSqPF7TyMBm4vBhk4ZURoJpP6Xzk3h/QTMYN2ZSFByC3E8jYzSC+gI5po5g9jPZ/bHaB6jObosH7DkM9YNCWFQp/YtrNA3Y9D7E1SVmd6N/NhIFDlsn89nNp6nZAuJMse1CiSicR/PighPbIYEW13/dXBP0h0kAnJTR+4c3hHUDYNYGcj1fXjnWOsNz3RJXnV7VdwJVdAKR5hBlIDTHBz3bubB8uMjEa0LhXhL3+YpFWILiTzewmM3KMIiH/XlRxg7Sbj+h+pN4v1IuM6vqyk/9+xvEQkwA7+a2MeXFHOGGbEddH3jmDYTMWoqNpifcE7Eozd2VeQAF/kjIwFpVJZl7CGbwymQ0h2bYJmPSZguwGgklmANoMM5pB63Ery7ikvvRCh4p10kvCpvjmlQeCdfOiqDB7MMQoHiJZVvHz1aY3pIiBmG2pazFcWeAASsYtHQfBMJqugxucw71fIbD3WrBsW0A1Kc2Ko+sbWmIqIDYUQClRrI74t1SA+RSCDnKJc2cOZw+IArww+RIncuHvNj88SGkyPRSIjlAF6cHkwknCPKzIzUzA6QCqiRsPgcE4QjEkKYbtdG1UQiOXHni8uR6El0O8HdVhT7CBvRUSO3RoIo+oCpA8SvArfxuCR+1uBpZjLCm2rBg3imSoKEc3jFBRzLa7WDBCBpFyvbg4NA0lAV8cMe8UwWz460Ut7UinS3acb9RlGpHr1kA4mJf0xmPl0OutkE7HmvmmcM/kJnXvWFz6vM7n4e8BoJEeUUD9iEg1FnMQmOTiOMqTz/Nl/bWCcPxR23vtfHCQaDoBp0C9FSnioS8olwDyGBed5wDVvcPonatt3lTe4a60vr6HNUdTt3VfMjkKQ7J7HijSXYXtCjZP+Jsh8Jhe8bSchgGrwT4wbb0Wc1EjQyvJMmT4P8qA1lPQSXT3+vM4hqDrcxKbf6HiTUEk92Xi8/qBP5fGW7VIRkLo4/rRQKZxfOIiC/Ny8Gix45RmfVNuFuIXFS2RZfajUTe6HYg4SNZ+QNEUJuMYARURPjCv3e6qePToMBLMm9UGU2RkAx+qRqxHoOv03MSV14d1YzgHwsF6jpuWc1qMiKZtQr25aP9brOKLqVRlbn3PmmtlzLbRfLSA3PR6IshEjyxQlsh1gG6TQBRMAvT4w1wLUwlGQxmZYX1PLbaRAVZ5mcTn3C8I/85FMR+08XGYaEyI0eMt1IZOFAa8akEKCG0V3mFncMi8pE1OuNp9VNRSZ3T2ZTvbIdi/DPwKEGYk/19PTCX3ck8ClBIk+qFEVt4YNJRKnWjHa3uOQc5e2c8ynWs4HoVYGwI7xOqrwQCcwkd/OXHe/kUEWKSHUwyJv9B0sFQimqCT4PlFrGebED/hB0VFBWYEY0XDqkiFCXSgfYxHlLQz1PFboOYv154FAnLOonNJ8zNCmwSkLjothFfH6OZ+pPzd6x0WJlPwUSnPtCtCMRthdMnePJz/6w4MA8P8AXBoTyTu6mtHk6u2mWc2VHKC5DAmKXwU0rErCy2SQo/HMw8YviZqBde5D0dDfFeDoJSr90T4ZTdzIPy8wnnfqRebpMgiiYTDVdQR6TQM86xCoqPOrhv1ixPW/IcLIO5pc3PPHWGHKquUSnedgDFLw7Eqc2luwG0jusTQOJEFNlQ1ZyRAmre0P4WpIlhklvjB6evu2J8gTs2X2LNZ/+Cm6QxInkrA6RUh0BYeBY13D67oh2MgrDJGzLc1myX+RC7bNCh8zHWy04JzavQaxBWCZlcqoEE7OVJL0LDyPh6EJ0I8YcICVaXbL6rkIezX7TII4+q2KRBWRtrMoe9F8UMguwJTmp57EwMM0rDkyf+gKTyAnpgITQdcIqz2VRq+vcV8gf4TeD1ta5uxozu7NXm0yMCeTWBCYSOVnpekEh62zkYEmBu/lnTIHdAdHEBq2dA26PAgnIQKxk426C2xXs/Ml4swkwx5NEfYYFUZiSsbULM/JEb2bObykd5Ui4XZCgZNY3SDlwN4cTZNFytqnhGAmRM2xCexfhnCHYIbY+XCbcRsIO5srccqiuktz6fKMLbK1IcMupa3ggr3IkGPIk5UGQQK6Z4tRoHj75/QVIiEbWG3aLAEbFd+icQbuowcKk1c9/mEPJpl4u/aQdCbcGYvBW1+99EuXR5wiV5x1DIqIQx8b6JgxjcyQCrDIRCI4hYI10ewZWVj1QI2fqAiTwtKnZ0AtCMecYaY1ktMmrd6pH3Ixo7Uy3KLQmEvikKrNNdEmAW1VoG5EH+H2+3Q8j8Vj3esBNgwqJYZ1QEY/bD4hElGLzwIJcgETpUuw0it9tD+4orglA3rGYLowAowUJSMIaDU3pQvpm+TOcZ3BqHEPiywYSlU1wNi+X/sqZ4bdJIHZK1BR7NgbNho9uSLjkHSMhyLBZx74w6G5DwiyFIIftYfnNqiiK8I7tIjHbOrG9pdiDBHLbKjQozdwmyEBO8ATJSx3vORKNrvt3jATIXaQKwSIBQ974zqm8U2+vd/qsYKocAVGs+1bstQk4GN6WJ/aXFi+RUNoqhtEzQKLReuZ3Wy0Ng9OQaDSHom+Xusrwhe6pvSFqxYsT2ym6eWNdTsKyHcgj5iO6S2IPEhhA07zcQsC07LlGAuQ7jKG89x4JQeFQa3aedZHQOtUmjB0wxTYZUCHP8s9E4fmaIBIbsx+N21mhQ0g+8s3SRAK7MmHx35ZM8BBSujQqkAil7mR6z5EQ8SsZ9K1mN2aHCM2htV21IAE59rj+xyswF0vUd6imVcDY8DbAxtZAh7oeK+4b0iX2SVpsiH38WH1j5GaPTWChEjwX+3fGgim8ySqhYWETZI71acuevr9IaB5mbFaVshMaEPZWCozssTWKbTBa+HKfNAmQvjecYy5VM21M9y0Xd8DlYEG2zok3ttUj0WvXZDtWjL4uvRPSDVjtnqgLkXCc8ERpli+PDNM9IzJLTSC8MG8ZFOEZ4rwlysix3bg1x25wi9MEkrSFb5Q/ZxFg07gJnD+rS6rprJ4pL6QiRdiXxPk/5tdEYopN38TqW6Ut3qVwu3x9ERKTc87e856x9NMmkTrsZr+RyTu1sR0CvNOsbgqJJLZkw6KX2ThvjVW6/EmNTpbxEEIhkhS9s8mgSHdwpjHLy/bDsW4WfyRlC8w4yZsx/LFfPfhuNo66ud4KCc7koneayDGrI2rqy7Zbe/7E5Vvfs/No0UV78hNxotmkUTZftDCAB057x6xUHimpxm1Vzncidd/LWZWCZaOD4vS6gs6ve7kSdd22Y4HCTudhW6XIMXsHR2Krx7GExLwpxJcJ6w/GTE7109bsVe+lAQ6lowuROKu6YCJxfhG62FVxp6/lH2IQn/n3sZ8ACXsyikor71495UqQKxIXIQGRgSCXIsH5OCJXJC5CAoC4JxcjYQdqfkXiEiQwSbofXYoEb7RoX5E4Hwmbv/HNskRHJJC83tO8/xNFgp+LBKQUfPXQ7I/sggTMs2LK+TBtoos0bOK0f+Q0+HMktckWEucKn2S9/f/Ex33k8btnDIS0U+984d73BhLH7l65/u1/6+bT7VzVtc967CqYfdlWEvwP9YyRiJIuo5TZqt07rTVg3/eyaAfVOSIkV+nMikc/zEROK5Pg0GetJXHxqOv/6neVD0b+H04FKJo/bwVNAAAAAElFTkSuQmCC" width="393" height="80" alt="295 Technology Solution">
+  <div class="login-heading"><h1 id="loginTitle">Masuk ke SPV Teknis</h1><p>Gunakan email dan PIN akun Anda untuk melanjutkan.</p></div>
+  <p id="loginError" class="login-error" role="alert" hidden></p>
+  <p id="loginStatus" class="muted" role="status"></p>
+  <form id="loginForm" hidden>
+   <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" name="email" type="email" autocomplete="username" inputmode="email" placeholder="Masukkan email" required></div>
+   <div class="field"><label for="loginPin">PIN</label><input id="loginPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" autocomplete="current-password" placeholder="6 digit PIN" required></div>
+   <button type="submit" class="btn primary submit-big" id="loginBtn">Masuk</button>
+  </form>
+  <div id="loginRetry" hidden><button type="button" class="btn secondary submit-big" id="loginRetryBtn">Coba Lagi</button><button type="button" class="btn secondary submit-big" data-logout>Keluar</button></div>
+  <p class="login-note">Akses khusus Manajer dan SPV Teknis 295 Technology Solution.</p>
+ </div>
+</section>
 <aside class="sidebar" aria-label="Menu aplikasi">
  <div class="sidebar-brand">
   <img class="brand-logo" data-brand-logo width="393" height="80" alt="295 Technology Solution">
@@ -345,12 +389,14 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
   <h3>Tautan Cepat</h3>
   <div id="sidebarLinks"></div>
  </div>
+ <div class="sidebar-user"><div class="user-info"><strong data-user-name></strong><span data-user-role></span></div><button type="button" class="btn logout-btn" data-logout>Keluar</button></div>
  <div class="sidebar-foot">295 Technology Solution</div>
 </aside>
 <div class="app-main">
 <header class="mobile-top">
  <div class="mobile-brand"><img data-brand-logo width="393" height="80" alt="295 Technology Solution"><span>SPV Teknis</span></div>
  <button type="button" class="btn" id="mobileRefreshBtn" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg><span>Refresh</span></button>
+ <div class="mobile-user"><div class="user-info"><strong data-user-name></strong><span data-user-role></span></div><button type="button" class="btn logout-btn" data-logout>Keluar</button></div>
 </header>
 <header class="topbar">
  <div class="page-heading">
@@ -524,8 +570,22 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
   ['refreshBtn','mobileRefreshBtn','periodInput','currentMonth'].forEach(function(id){$(id).disabled=b;});
  }
  var API_URL='https://script.google.com/macros/s/AKfycbzxNe2y8jr7zn0Vcc2SYVY_8dcvpForyV0l5EyfFyONTjb1RCyKAM6tEjmjFCTh6sZdTA/exec';
+ var AUTH_KEY='spv295.session.v1';
+ var authToken='';
+ var authUser=null;
+ var authExpiryTimer=null;
+ try{authToken=window.localStorage.getItem(AUTH_KEY)||'';}catch(err){authToken='';}
+
+ function storeToken(token){
+  authToken=token||'';
+  try{
+   if(authToken)window.localStorage.setItem(AUTH_KEY,authToken);
+   else window.localStorage.removeItem(AUTH_KEY);
+  }catch(err){/* Sesi tetap tersedia di memori jika penyimpanan browser dibatasi. */}
+ }
  function apiRequest(fnName,args){
   switch(fnName){
+   case 'login':return {action:'login',payload:{email:args[0],pin:args[1]}};
    case 'getAppBootstrap':return {action:'bootstrap',payload:{period:args[0]||''}};
    case 'getTiketList':return {action:'tickets',payload:{status:args[0]||'Semua'}};
    case 'saveLogHarian':
@@ -538,18 +598,31 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
  }
  function callServer(fnName,args){
   args=args||[];
+  var isLogin=fnName==='login',requestToken=authToken;
+  function handle(res,resolve,reject){
+   if(!isLogin&&requestToken!==authToken){var stale=new Error('Sesi telah berubah.');stale.stale=true;reject(stale);return;}
+   if(res&&res.ok){resolve(res.data);return;}
+   var error=new Error(res&&res.error?res.error:'Server tidak memberikan respons yang valid.');
+   if(res&&res.unauthorized){error.unauthorized=true;showLogin(error.message);}
+   reject(error);
+  }
+  if(!isLogin&&!requestToken){
+   showLogin('Silakan masuk terlebih dahulu.');
+   var missing=new Error('Silakan masuk terlebih dahulu.');missing.unauthorized=true;
+   return Promise.reject(missing);
+  }
   if(window.google&&google.script&&google.script.run){
    return new Promise(function(resolve,reject){
-    var runner=google.script.run.withSuccessHandler(function(res){
-     if(res&&res.ok)resolve(res.data);else reject(new Error(res&&res.error?res.error:'Server tidak memberikan respons yang valid.'));
-    }).withFailureHandler(function(err){
-     reject(new Error('Gagal menghubungi server. '+(err&&err.message?err.message:'Periksa koneksi internet lalu coba lagi.')));
-    });
-    try{runner[fnName].apply(runner,args);}catch(err){reject(err);}
+    var runner=google.script.run.withSuccessHandler(function(res){handle(res,resolve,reject);})
+     .withFailureHandler(function(err){
+      reject(new Error('Gagal menghubungi server. '+(err&&err.message?err.message:'Periksa koneksi internet lalu coba lagi.')));
+     });
+    try{runner[fnName].apply(runner,isLogin?args:args.concat([requestToken]));}catch(err){reject(err);}
    });
   }
   return Promise.resolve().then(async function(){
    var request=apiRequest(fnName,args),response;
+   if(!isLogin)request.token=requestToken;
    try{
     response=await fetch(API_URL,{
      method:'POST',
@@ -564,14 +637,57 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
    var res;
    try{res=await response.json();}
    catch(err){throw new Error('Server tidak memberikan respons JSON yang valid. Pastikan Apps Script v1.3 sudah di-deploy dan dapat diakses.');}
-   if(res&&res.ok===false)throw new Error(res.error||'Server menolak permintaan.');
-   if(!response.ok)throw new Error('Server mengembalikan kesalahan HTTP '+response.status+'.');
-   if(!res||res.ok!==true)throw new Error('Server tidak memberikan respons yang valid.');
-   return res.data;
+   if(response.ok===false&&!(res&&res.ok===false))throw new Error('Server mengembalikan kesalahan HTTP '+response.status+'.');
+   return new Promise(function(resolve,reject){handle(res,resolve,reject);});
   });
  }
  function call(name){
   return callServer(name,Array.prototype.slice.call(arguments,1));
+ }
+ function showLogin(message){
+  storeToken('');
+  authUser=null;
+  if(authExpiryTimer){clearTimeout(authExpiryTimer);authExpiryTimer=null;}
+  document.body.classList.remove('authenticated');
+  document.querySelectorAll('dialog[open]').forEach(function(d){d.close();});
+  document.body.appendChild($('toasts'));
+  $('toasts').replaceChildren();
+  ['kpis','todayStatus','latestNoc','escalations','openTickets','installerRows','findings','quickLinks','sidebarLinks','form-logs','form-qcs','form-tickets','history-logs','history-qcs','history-tickets'].forEach(function(id){if($(id))$(id).replaceChildren();});
+  ['ticketUpdateForm','escalationForm'].forEach(function(id){if($(id))$(id).reset();});
+  ['dialogMeta','escMeta'].forEach(function(id){if($(id))$(id).textContent='';});
+  document.querySelectorAll('[data-user-name],[data-user-role]').forEach(function(el){el.textContent='';});
+  state.data=null;state.ticketList=null;state.progressTickets=[];state.ticketFilter='Semua';state.ticketTotal=0;state.ticketRequest++;
+  $('errorPanel').hidden=true;$('errorPanel').textContent='';
+  $('loginScreen').hidden=false;
+  $('loginForm').hidden=false;
+  $('loginRetry').hidden=true;
+  $('loginStatus').textContent='';
+  $('loginError').textContent=message||'';
+  $('loginError').hidden=!message;
+  $('loginPin').value='';
+  setBusy(false);
+  navigate('dashboard');
+ }
+ function showAuthenticated(user){
+  authUser=user;
+  document.querySelectorAll('[data-user-name]').forEach(function(el){el.textContent=user.name;});
+  document.querySelectorAll('[data-user-role]').forEach(function(el){el.textContent=user.role==='MANAJER'?'Manajer':'SPV Teknis';});
+  $('loginScreen').hidden=true;
+  document.body.classList.add('authenticated');
+  try{
+   var encoded=authToken.split('.')[0].replace(/-/g,'+').replace(/_/g,'/');
+   while(encoded.length%4)encoded+='=';
+   var bytes=Uint8Array.from(atob(encoded),function(c){return c.charCodeAt(0);});
+   var exp=JSON.parse(new TextDecoder().decode(bytes)).exp;
+   if(authExpiryTimer)clearTimeout(authExpiryTimer);
+   var checkExpiry=function(){
+    if(!authToken)return;
+    var remaining=exp-Date.now();
+    if(remaining<=0){showLogin('Sesi telah berakhir. Silakan masuk terlebih dahulu.');return;}
+    authExpiryTimer=setTimeout(checkExpiry,Math.min(remaining,2147483647));
+   };
+   if(typeof exp==='number')checkExpiry();
+  }catch(err){/* Server tetap memverifikasi token pada setiap permintaan. */}
  }
  function navigate(tab){
   if(!pages[tab])return;
@@ -816,7 +932,7 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
   $('escalations').innerHTML=d.escalations.length?d.escalations.map(function(l){
    return record(l.ID_Log,dateLabel(l.Tanggal),'Fokus Kerja Utama',badge('Eskalasi Terbuka'),
     focusTags(l.Fokus_Kerja_Utama)+'<p>'+e(l.Kendala_Eskalasi)+'</p><p class="meta">PIC: '+e(l.PIC_SPV)+'</p>',
-    d.canRespondEscalation?'<button type="button" class="btn secondary small" data-escalation="'+e(l.ID_Log)+'">Beri Keputusan</button>':'','escalation');
+    (d.canRespondEscalation&&d.user&&d.user.role==='MANAJER')?'<button type="button" class="btn secondary small" data-escalation="'+e(l.ID_Log)+'">Beri Keputusan</button>':'','escalation');
   }).join(''):empty('Tidak ada eskalasi yang menunggu keputusan Manajer.');
 
   renderActiveTickets();
@@ -839,8 +955,9 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
     var u=safeUrl(l[0]);return u?'<a'+(cls?' class="'+cls+'"':'')+' href="'+e(u)+'" target="_blank" rel="noopener noreferrer"><span>'+e(l[1])+'</span>'+svg('external')+'</a>':'';
    }).join('');
   }
-  $('sidebarLinks').innerHTML=renderLinks(quick,'');
-  $('quickLinks').innerHTML=renderLinks(quick.concat([[d.links.kpiInstaller,'KPI Installer']]),'link');
+  var visibleQuick=quick.filter(function(l){return l[1]!=='Google Sheet'||(d.user&&d.user.role==='MANAJER');});
+  $('sidebarLinks').innerHTML=renderLinks(visibleQuick,'');
+  $('quickLinks').innerHTML=renderLinks(visibleQuick.concat([[d.links.kpiInstaller,'KPI Installer']]),'link');
 
   $('logNotice').textContent='Tanggal '+dateLabel(d.today)+' · PIC Huda · Jam kirim dicatat otomatis oleh server (WIB).'+
    (d.todayLog?' Log hari ini sudah tersimpan ('+d.todayLog.ID_Log+').':' Batas tepat waktu '+d.master.deadline+' WIB.');
@@ -867,10 +984,10 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
   if(filter==='Semua'){state.ticketList=null;renderTickets();return;}
   try{
    var result=await call('getTiketList',filter);
-   if(request!==state.ticketRequest)return;
+   if(request!==state.ticketRequest||!state.data)return;
    state.ticketList=result.tickets;state.ticketTotal=result.total;renderTickets();
   }catch(err){
-   if(request!==state.ticketRequest)return;
+   if(request!==state.ticketRequest||err.unauthorized||err.stale||!state.data)return;
    state.ticketFilter='Semua';state.ticketList=null;renderTickets();toast(err.message,'error');
   }
  }
@@ -879,9 +996,12 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
   setBusy(true,'Memuat data…');
   try{
    var data=await call('getAppBootstrap',period||'');
+   if(!authToken)return false;
+   if(!data.user)throw new Error('Server tidak memberikan informasi sesi yang valid.');
    var first=!state.data;state.data=data;state.progressTickets=[];
    if(first)buildForms();
    renderData();
+   showAuthenticated(data.user);
    if(Number(data.kpi.tickets.activeAll||0)>activeTickets().length){
     try{
      var progress=await call('getTiketList','On Progress');
@@ -892,6 +1012,14 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
    if(state.ticketFilter!=='Semua')await loadTickets();
    $('errorPanel').hidden=true;return true;
   }catch(err){
+   if(err.unauthorized||err.stale)return false;
+   if(!state.data){
+    $('loginForm').hidden=true;
+    $('loginStatus').textContent='';
+    $('loginError').hidden=false;$('loginError').textContent=err.message;
+    $('loginRetry').hidden=false;
+    return false;
+   }
    if(previous)$('periodInput').value=previous;
    $('errorPanel').hidden=false;$('errorPanel').textContent=err.message;
    toast(err.message,'error');return false;
@@ -920,9 +1048,9 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
    var details=form.querySelector('details');if(details)details.open=false;
    updatePreviews();
    toast('Data berhasil disimpan dengan ID '+saved.id+'.','success');
-  }catch(err){toast(err.message,'error');}
+  }catch(err){if(!err.unauthorized&&!err.stale)toast(err.message,'error');}
   finally{button.textContent=button.dataset.label;setBusy(false);}
-  if(saved&&!(await load(state.data.periode)))toast('Data sudah tersimpan, tetapi tampilan belum diperbarui. Klik Muat Ulang.','error');
+  if(saved&&authToken&&state.data&&!(await load(state.data.periode)))toast('Data sudah tersimpan, tetapi tampilan belum diperbarui. Klik Muat Ulang.','error');
  }
 
  function openTicket(id){
@@ -958,9 +1086,9 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
    var result=await fn();saved=true;
    form.closest('dialog').close();document.body.appendChild($('toasts'));
    toast(success(result),'success');
-  }catch(err){toast(err.message,'error');}
+  }catch(err){if(!err.unauthorized&&!err.stale)toast(err.message,'error');}
   finally{button.textContent=buttonText;setBusy(false);}
-  if(saved)await load(state.data.periode);
+  if(saved&&authToken&&state.data)await load(state.data.periode);
  }
  $('ticketUpdateForm').elements.status.addEventListener('change',syncTicketDialog);
  $('ticketUpdateForm').addEventListener('submit',function(ev){
@@ -990,6 +1118,7 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
   if(t.dataset.ticket){openTicket(t.dataset.ticket);return;}
   if(t.dataset.close){closeDialog(t.dataset.close);return;}
   if(t.dataset.escalation){
+   if(!state.data||!state.data.canRespondEscalation||!state.data.user||state.data.user.role!=='MANAJER')return;
    var l=state.data.escalations.filter(function(x){return String(x.ID_Log)===t.dataset.escalation;})[0];
    if(!l)return;
    var f=$('escalationForm');f.reset();f.elements.id.value=l.ID_Log;
@@ -1012,10 +1141,51 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
  $('currentMonth').addEventListener('click',function(){
   if(!state.busy)load(state.data?state.data.today.slice(0,7):new Date().toISOString().slice(0,10));
  });
+ $('loginForm').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  if(state.busy||!this.reportValidity())return;
+  var email=$('loginEmail').value.trim(),pin=$('loginPin').value;
+  $('loginError').hidden=true;
+  setBusy(true,'Memeriksa akun…');
+  $('loginBtn').textContent='Memeriksa…';
+  var success=false;
+  try{
+   var result=await callServer('login',[email,pin]);
+   if(!result||!result.token)throw new Error('Server tidak memberikan sesi yang valid.');
+   storeToken(result.token);
+   $('loginPin').value='';
+   success=true;
+  }catch(err){
+   $('loginError').textContent=err.message;$('loginError').hidden=false;
+   $('loginPin').value='';
+  }finally{
+   $('loginBtn').textContent='Masuk';setBusy(false);
+  }
+  if(success)await load('');
+ });
+ document.querySelectorAll('[data-logout]').forEach(function(b){
+  b.addEventListener('click',function(){
+   if(state.busy){toast('Tunggu hingga proses selesai sebelum keluar.','error');return;}
+   showLogin('');
+  });
+ });
+ $('loginRetryBtn').addEventListener('click',function(){if(!state.busy&&authToken)load('');});
+ window.addEventListener('storage',function(ev){
+  if(ev.key===AUTH_KEY&&ev.newValue!==authToken){
+   showLogin('');
+   if(ev.newValue){storeToken(ev.newValue);$('loginForm').hidden=true;load('');}
+  }
+ });
+
  var brandLogo='data:image/png;base64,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';
  document.querySelectorAll('[data-brand-logo]').forEach(function(img){img.src=brandLogo;});
  renderTodayDate(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));
- load('');
+ if(authToken){
+  $('loginStatus').textContent='Memeriksa sesi…';
+  load('');
+ }else{
+  showLogin('');
+ }
 })();
 </script>
 </body>

@@ -13,3 +13,7 @@ Repositori ini hanya berisi kode antarmuka dan dokumentasi. Data operasional dis
 - \`docs/index.html\`: salinan yang sama untuk GitHub Pages dari branch \`main\`, folder \`/docs\`.
 
 Di dalam Apps Script, antarmuka menggunakan \`google.script.run\`. Di situs standalone, antarmuka menggunakan API JSON Apps Script v1.3 tanpa mengirim cookie Google.
+
+## Login
+
+Pengguna masuk menggunakan email dan PIN yang diverifikasi oleh server. Hanya akun Manajer dan SPV Teknis yang terdaftar dapat mengakses data. Sesi berlaku selama 30 hari.
