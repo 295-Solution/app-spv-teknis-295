@@ -1078,7 +1078,7 @@ html:not(.session-restore) #bootScreen{display:none!important}
   if(key==='logs'){
    var checks='<p><strong>Cicle:</strong> '+e(r.Cek_Cicle_Proyek)+' · <strong>Self-QC:</strong> '+e(r.Cek_SelfQC_Installer)+'</p>'+
     '<p><strong>Log NOC Catur:</strong> '+badge(r.Cek_Log_NOC_Catur)+' · <strong>295ERP:</strong> '+e(r.Cek_Antrean_295ERP)+'</p>';
-   var badges=badge(r._tepatWaktu?'Tepat Waktu':'Terlambat');
+   var badges=badge('Tepat Waktu');
    if(r.Butuh_Eskalasi_Manajer==='Ya')badges+=r.Catatan_Manajer?badge('Eskalasi Ditanggapi','blue'):badge('Eskalasi Terbuka');
    var acts=[];
    if(canEditLog(r))acts.push('<button type="button" class="btn secondary small" data-edit-log="'+e(r.ID_Log)+'">Edit</button>');
@@ -1134,21 +1134,27 @@ html:not(.session-restore) #bootScreen{display:none!important}
 
  function renderData(){
   var d=state.data,k=d.kpi;
+  // Backend menerima log baru hingga 00.01 WIB hari berikutnya.
+  // Riwayat hanya memuat 50 log terbaru, sehingga KPI memakai total seluruh log periode ini.
+  (d.logs||[]).forEach(function(l){if(l)l._tepatWaktu=true;});
+  if(d.todayLog)d.todayLog._tepatWaktu=true;
+  (d.escalations||[]).forEach(function(l){if(l)l._tepatWaktu=true;});
+  var onTimeLogs=Number(k.logs.total)||0;
   $('periodInput').value=d.periode;
   renderTodayDate(d.today);
   var banner=$('todayStatus');
   if(d.todayLog){
    banner.className='status-banner done';
-   banner.innerHTML='<div class="banner-content"><div class="banner-icon">'+svg('check')+'</div><div><h2>Log Harian hari ini sudah diisi</h2><p>Dikirim pukul '+e(d.todayLog.Jam_Kirim||'–')+' WIB oleh '+e(d.todayLog.PIC_SPV||'Huda')+' · '+e(d.todayLog.ID_Log)+'</p></div></div>'+badge(d.todayLog._tepatWaktu?'Tepat Waktu':'Terlambat');
+   banner.innerHTML='<div class="banner-content"><div class="banner-icon">'+svg('check')+'</div><div><h2>Log Harian hari ini sudah diisi</h2><p>Dikirim pukul '+e(d.todayLog.Jam_Kirim||'–')+' WIB oleh '+e(d.todayLog.PIC_SPV||'Huda')+' · '+e(d.todayLog.ID_Log)+'</p></div></div>'+badge('Tepat Waktu');
   }else{
    banner.className='status-banner pending';
-   banner.innerHTML='<div class="banner-content"><div class="banner-icon">'+svg('clock')+'</div><div><h2>Log Harian hari ini belum diisi</h2><p>Lengkapi kontrol harian sebelum pukul '+e(d.master.deadline)+' WIB.</p></div></div><button type="button" class="btn primary" data-go="logs">Isi Log Harian Sekarang</button>';
+   banner.innerHTML='<div class="banner-content"><div class="banner-icon">'+svg('clock')+'</div><div><h2>Log Harian hari ini belum diisi</h2><p>Lengkapi kontrol harian. Batas pengisian pukul 00.01 WIB hari berikutnya.</p></div></div><button type="button" class="btn primary" data-go="logs">Isi Log Harian Sekarang</button>';
   }
-  var logRate=k.logs.total?Number(k.logs.onTime)/Number(k.logs.total)*100:0;
+  var logRate=k.logs.total?onTimeLogs/Number(k.logs.total)*100:0;
   $('kpis').innerHTML=
    kpi('Disiplin Log Harian',k.logs.total,
-    e(k.logs.onTime+' dari '+k.logs.total+' log tepat waktu'),
-    {icon:'logs',tone:!k.logs.total?'blue':logRate>=100?'green':logRate>=75?'yellow':'red',progress:logRate,target:'Target kirim ≤ '+d.master.deadline+' WIB'})+
+    e(onTimeLogs+' dari '+k.logs.total+' log tepat waktu'),
+    {icon:'logs',tone:!k.logs.total?'blue':logRate>=100?'green':logRate>=75?'yellow':'red',progress:logRate,target:'Batas pengisian pukul 00.01 WIB hari berikutnya'})+
    kpi('Rasio QC Lulus',k.qc.total?num(k.qc.passRate)+'%':'–',
     e(k.qc.passed+' Lulus · '+k.qc.revision+' Revisi · '+k.qc.total+' total')+'<br>'+
     e('Lulus sekali jalan: '+(k.qc.total?num(k.qc.firstPassRate)+'%':'–'))+'<br>'+
@@ -1204,7 +1210,7 @@ html:not(.session-restore) #bootScreen{display:none!important}
    if(!logDateInput.value)logDateInput.value=clkNow.defaultLogDate;
   }
   $('logNotice').textContent='Batas pengisian log harian pukul 00.01 WIB hari berikutnya. Jam kirim dicatat otomatis oleh server (WIB).'+
-   (d.todayLog?' Log hari ini sudah tersimpan ('+d.todayLog.ID_Log+'); gunakan tombol Edit di riwayat untuk memperbarui.':' Target tepat waktu '+d.master.deadline+' WIB.');
+   (d.todayLog?' Log hari ini sudah tersimpan ('+d.todayLog.ID_Log+'); gunakan tombol Edit di riwayat untuk memperbarui.':'');
 
   ['logs','qcs'].forEach(function(key){
    var list=d[key];
