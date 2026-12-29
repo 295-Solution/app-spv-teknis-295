@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f2442">
   <title>Aplikasi SPV Teknis — 295 Technology Solution</title>
+  <script>(function(){try{var t=window.localStorage.getItem('spv295.session.v1')||'';if(!t){var m=document.cookie.match(/(?:^|;\s*)spv295_teknis_session=([^;]+)/);if(m)t=decodeURIComponent(m[1]);}if(t)document.documentElement.classList.add('session-restore');}catch(e){}})();</script>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAABgFBMVEUPJEL8/P0AAABqdokwQlwnOlXm6ew6S2RWZXqkq7fR1dpIWG93gpOao6+ttL6Ol6azucMaMU4CjdYCmee8wsoLQm3EydDa3eLd4OQJVYkCkt0Co/cLPGQFcrEEfsJda4BgboKBjJs/UGgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8kHjeAAAAgHRSTlP//wD//////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANxXgPsAAAIlSURBVHja7ZrbcsIgEEA3RSDmotHEW6328v8fWSAkEiBEq+tMHc6DzixkT4WFdAbgzQLuxMn30OweBzw8vaUAhPQDBeDkvxgAKX9vAKz8nQHQ8msD4OVvDYCYXxmeIQDANDxBAKi8giASiUQikYiHj8PhsMEUnI/1cY0pONXrd1TBuX7HFZyOdT0mmA2g1GiifdQT6+Pye7XZbD78+fNkCGuIbiGZEd0WWpKZnZciwGVzl4xOCwQL1VDZZjItSGeuIHUFSSniczf87QhKLUgCAj4fUDHZn7ePsWrR0qhokmrBouv9KSdFfC8DAhsqMxSwFJ+ZMaLpXgT2WjD68DUCIGpsG/GZD8TyR3y1AnqXIFUCN48UV48QlCIDga2bh6lq+Ztg1S8dLgdfZJirmRhQqQYpyGfcWmxhAdkypx6JKvOc9+S8UuWVOdW7K3lY0NhPqKLbJT5yj0ANaUBQWgt20RYP390gSPi4gKpdQGxymsu8FM2embSJqE1e6SUd2CrIVVvyaP2IhmxcIGfzmupVm0c2VthsXFBcRjCMMRIW80kBnU6/UrXw431jseAQSUFBLKSRmoGSdS+K1O67ZOFJLvzVqJfacEVJ7/7WMiVXC7bUeeF0FHD/L8hIv+XZZGloq+DEg/xbZ2Yg7evg0+77ZdTgKv4THYlEIpFXIx6xTAv+/znaC5xl4h/34h9Y4x+5418awL/2gH9xA//qyRMuz6Bc//kFq7oV3N/yDx8AAAAASUVORK5CYII=">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -327,11 +328,29 @@ dialog::backdrop{background:rgba(15,36,66,.5);backdrop-filter:blur(2px)}
  .period input{width:auto;flex:1;min-width:0}
 }
 @media(min-width:900px) and (max-width:1199px){
- .period input{width:180px}
+ .period input{width:190px;min-width:175px}
 }
 #f-logs .choice:has(input[name="Cek_Antrean_295ERP"]){grid-column:1/-1}
 
 body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:none!important}
+html.session-restore #loginScreen{display:none!important}
+#bootScreen{position:fixed;inset:0;z-index:120;background:linear-gradient(160deg,#0f2442 0%,#132c52 55%,#1b3c6c 100%);display:flex;align-items:center;justify-content:center;padding:24px}
+html:not(.session-restore) #bootScreen{display:none!important}
+.boot-card{width:100%;max-width:380px;background:#fff;border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 20px 60px rgba(3,12,28,.35)}
+.boot-card h2{margin:0 0 8px;font-size:18px;color:#0f2442}
+.boot-card p{margin:0;font-size:13px;color:#526078}
+.boot-actions{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn.danger{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.btn.danger:hover{background:#fee2e2}
+.record-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rev-details{margin-top:8px;font-size:12.5px}
+.rev-details summary{cursor:pointer;color:var(--blue);font-weight:600;list-style:none}
+.rev-details summary::-webkit-details-marker{display:none}
+.rev-list{margin-top:6px;display:grid;gap:6px;border-left:2px solid var(--line);padding-left:10px}
+.rev-item{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.rev-meta{font-size:11.5px;color:var(--slate);margin-bottom:3px}
+.rev-diff{font-size:12px;color:var(--text);word-break:break-word}
+@media(max-width:899px){.period input{flex:1;min-width:175px;width:auto}}
 .login-screen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:linear-gradient(160deg,#0f2442 0%,#132c52 48%,#f3f6fb 48%,#f3f6fb 100%)}
 .login-card{width:100%;max-width:420px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:32px;box-shadow:0 18px 50px rgba(15,36,66,.14)}
 .login-logo{display:block;width:230px;max-width:100%;height:auto;margin:0 auto 28px}
@@ -430,6 +449,7 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
 </style>
 </head>
 <body>
+<div id="bootScreen" role="status" aria-live="polite"><div class="boot-card"><h2 id="bootTitle">Memuat data…</h2><p id="bootText">Menyiapkan sesi Anda.</p><div id="bootActions" class="boot-actions" hidden><button type="button" class="btn primary" id="bootRetry">Coba Lagi</button><button type="button" class="btn secondary" data-logout>Keluar</button></div></div></div>
 <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
  <div class="login-backdrop" aria-hidden="true"><img id="loginBackdrop" src="assets/huda-login-bg.jpg" alt=""></div>
  <div class="login-photo" aria-hidden="true"><img id="loginPhoto" src="assets/huda-login-bg.jpg" width="1200" height="1587" alt="" fetchpriority="high"></div>
@@ -551,6 +571,28 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
  </div>
 </dialog>
 
+<dialog id="editDialog" aria-labelledby="editDialogTitle">
+ <div class="dialog-inner">
+  <div class="card-head"><div><h3 id="editDialogTitle">Edit Data</h3><p class="muted" id="editDialogMeta"></p></div><button type="button" class="btn secondary small" data-close="editDialog">Tutup</button></div>
+  <form id="editDialogForm">
+   <div id="editDialogFields" class="form-grid"></div>
+   <div class="actions"><button type="submit" class="btn primary submit-big" id="editDialogSubmit">Simpan Perubahan</button></div>
+  </form>
+ </div>
+</dialog>
+
+<dialog id="deleteDialog" aria-labelledby="deleteDialogTitle">
+ <div class="dialog-inner">
+  <div class="card-head"><div><h3 id="deleteDialogTitle">Hapus Data</h3><p class="muted" id="deleteDialogMeta"></p></div><button type="button" class="btn secondary small" data-close="deleteDialog">Tutup</button></div>
+  <p id="deleteDialogBody"></p>
+  <p class="muted" style="font-size:12px">Data akan diarsipkan ke tab Arsip_Hapus sebelum dihapus.</p>
+  <div class="actions" style="display:flex;gap:10px;justify-content:flex-end">
+   <button type="button" class="btn secondary" data-close="deleteDialog">Batal</button>
+   <button type="button" class="btn danger" id="confirmDeleteBtn">Hapus</button>
+  </div>
+ </div>
+</dialog>
+
 <div id="loading" hidden role="status" aria-live="polite"><div class="loading-box"><span class="spinner"></span><span id="loadingText">Memuat data…</span></div></div>
 <div id="toasts" aria-live="polite"></div>
 <script>
@@ -640,28 +682,131 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
   document.querySelectorAll('button[type="submit"]').forEach(function(x){x.disabled=b;});
   ['refreshBtn','mobileRefreshBtn','periodInput','currentMonth'].forEach(function(id){$(id).disabled=b;});
  }
+ var APP_BUILD='v1.4-sesi-edit-batas-log-teknis';
+ window.APP_BUILD=APP_BUILD;
  var API_URL='https://script.google.com/macros/s/AKfycbzxNe2y8jr7zn0Vcc2SYVY_8dcvpForyV0l5EyfFyONTjb1RCyKAM6tEjmjFCTh6sZdTA/exec';
  var AUTH_KEY='spv295.session.v1';
+ var VIEW_KEY='spv295.teknis.view.v1';
+ var COOKIE_KEY='spv295_teknis_session';
  var authToken='';
  var authUser=null;
  var authExpiryTimer=null;
+ function cookiePath(){
+  var p=location.pathname||'/';
+  if(p.endsWith('/'))return p;
+  var i=p.lastIndexOf('/');
+  return i>=0?p.slice(0,i+1):'/';
+ }
+ function readCookie(){
+  try{
+   var m=document.cookie.match(new RegExp('(?:^|;\s*)'+COOKIE_KEY+'=([^;]+)'));
+   return m?decodeURIComponent(m[1]):'';
+  }catch(err){return '';}
+ }
+ function writeCookie(token){
+  try{
+   var base=COOKIE_KEY+'='+(token?encodeURIComponent(token):'')+'; path='+cookiePath()+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
+   document.cookie=base+(token?'; max-age='+(30*24*60*60):'; max-age=0');
+  }catch(err){}
+ }
  try{authToken=window.localStorage.getItem(AUTH_KEY)||'';}catch(err){authToken='';}
+ if(!authToken)authToken=readCookie();
 
  function storeToken(token){
   authToken=token||'';
+  writeCookie(authToken);
   try{
    if(authToken)window.localStorage.setItem(AUTH_KEY,authToken);
    else window.localStorage.removeItem(AUTH_KEY);
   }catch(err){/* Sesi tetap tersedia di memori jika penyimpanan browser dibatasi. */}
  }
+ function saveTab(tab){
+  try{
+   if(tab)window.localStorage.setItem(VIEW_KEY,tab);
+   else window.localStorage.removeItem(VIEW_KEY);
+  }catch(err){}
+ }
+ function loadSavedTab(){
+  try{var t=window.localStorage.getItem(VIEW_KEY)||'';return pages[t]?t:'dashboard';}catch(err){return 'dashboard';}
+ }
+ function showBoot(msg,showRetry){
+  document.documentElement.classList.add('session-restore');
+  $('bootTitle').textContent=showRetry?'Gagal memuat data':'Memuat data…';
+  $('bootText').textContent=msg||'Menyiapkan sesi Anda.';
+  $('bootActions').hidden=!showRetry;
+ }
+ function hideBoot(){
+  document.documentElement.classList.remove('session-restore');
+  $('bootActions').hidden=true;
+ }
+ function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+ function addDaysStr(d,delta){
+  var ms=Date.parse(String(d).slice(0,10)+'T00:00:00Z')+delta*86400000;
+  var x=new Date(ms);
+  return x.getUTCFullYear()+'-'+String(x.getUTCMonth()+1).padStart(2,'0')+'-'+String(x.getUTCDate()).padStart(2,'0');
+ }
+ function wibNow(){
+  try{
+   var parts={};
+   new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(p){parts[p.type]=p.value;});
+   var hh=Number(parts.hour)%24,mm=Number(parts.minute);
+   var date=parts.year+'-'+parts.month+'-'+parts.day;
+   var minuteOfDay=hh*60+mm;
+   return {date:date,hhmm:String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'),minuteOfDay:minuteOfDay,defaultLogDate:minuteOfDay<=1?addDaysStr(date,-1):date};
+  }catch(err){
+   var srv=state.data&&state.data.serverTimeWib;
+   if(srv&&srv.date)return srv;
+   var dt=(state.data&&state.data.today)||new Date().toISOString().slice(0,10);
+   return {date:dt,hhmm:'12:00',minuteOfDay:720,defaultLogDate:dt};
+  }
+ }
+ function isManager(){return !!(state.data&&state.data.user&&state.data.user.role==='MANAJER');}
+ function isOwnLog(r){
+  if(!r||!state.data||!state.data.user||state.data.user.role!=='SPV')return false;
+  var a=String(r.PIC_SPV||'').trim().toLowerCase(),b=String(state.data.user.name||'').trim().toLowerCase();
+  return !!a&&!!b&&(a===b||b.indexOf(a)>=0||a.indexOf(b)>=0);
+ }
+ function canEditLog(r){
+  if(!r||!state.data||!state.data.user)return false;
+  if(isManager())return true;
+  if(!isOwnLog(r))return false;
+  var now=wibNow(),nextDay=addDaysStr(r.Tanggal,1);
+  return now.date===String(r.Tanggal)||now.date===nextDay;
+ }
+ function isAfterLogCutoff(tanggal){
+  var now=wibNow(),nextDay=addDaysStr(tanggal,1);
+  return now.date>nextDay||(now.date===nextDay&&now.minuteOfDay>1);
+ }
+ function fmtEditBadgeTime(waktuEdit){
+  var m=String(waktuEdit||'').match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+  return m?m[3]+'/'+m[2]+' '+m[4]+'.'+m[5]+' WIB':String(waktuEdit||'');
+ }
+ function logRevisionView(r){
+  var revs=Array.isArray(r.Revisi_Log)?r.Revisi_Log:[];
+  if(!revs.length)return '';
+  var label='Diedit '+fmtEditBadgeTime(r.Edit_Terakhir||revs[0].Waktu_Edit);
+  var cls=r.Diedit_Setelah_Batas?'yellow':'blue';
+  return '<div style="margin-top:8px">'+badge(label,cls)+
+   '<details class="rev-details"><summary>Detail perubahan ('+revs.length+')</summary><div class="rev-list">'+
+   revs.map(function(x){
+    return '<div class="rev-item"><div class="rev-meta"><strong>'+e(x.Waktu_Edit)+'</strong> · '+e(x.Editor)+(x.Setelah_Batas==='Ya'?' · '+badge('Setelah 00.01','yellow'):'')+'</div>'+
+     (x.Alasan_Edit?'<div class="rev-diff"><strong>Alasan:</strong> '+e(x.Alasan_Edit)+'</div>':'')+
+     '<div class="rev-diff">'+e(x.Perubahan)+'</div></div>';
+   }).join('')+'</div></details></div>';
+ }
  function apiRequest(fnName,args){
   switch(fnName){
    case 'login':return {action:'login',payload:{email:args[0],pin:args[1]}};
+   case 'logout':return {action:'logout',payload:{}};
    case 'getAppBootstrap':return {action:'bootstrap',payload:{period:args[0]||''}};
    case 'getTiketList':return {action:'tickets',payload:{status:args[0]||'Semua'}};
    case 'saveLogHarian':
+   case 'updateLogHarian':
    case 'saveQcInstalasi':
-   case 'saveTiketTroubleshooting':return {action:fnName,payload:args[0]};
+   case 'updateQcInstalasi':
+   case 'saveTiketTroubleshooting':
+   case 'updateTiketTroubleshooting':
+   case 'deleteRecord':return {action:fnName,payload:args[0]};
    case 'saveCatatanManajer':return {action:fnName,payload:{idLog:args[0],catatan:args[1]}};
    case 'updateStatusTiket':return {action:fnName,payload:{idTiket:args[0],statusBaru:args[1],akarMasalah:args[2],tindakan:args[3],tglSelesai:args[4]}};
    default:throw new Error('Fungsi tidak dikenal: '+fnName);
@@ -716,7 +861,9 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
   return callServer(name,Array.prototype.slice.call(arguments,1));
  }
  function showLogin(message){
+  hideBoot();
   storeToken('');
+  saveTab('');
   authUser=null;
   if(authExpiryTimer){clearTimeout(authExpiryTimer);authExpiryTimer=null;}
   document.body.classList.remove('authenticated');
@@ -740,6 +887,7 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
   navigate('dashboard');
  }
  function showAuthenticated(user){
+  hideBoot();
   authUser=user;
   document.querySelectorAll('[data-user-name]').forEach(function(el){el.textContent=user.name;});
   document.querySelectorAll('[data-user-role]').forEach(function(el){el.textContent=user.role==='MANAJER'?'Manajer':'SPV Teknis';});
@@ -763,6 +911,7 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
  function navigate(tab){
   if(!pages[tab])return;
   state.tab=tab;
+  if(authToken)saveTab(tab);
   Object.keys(pages).forEach(function(k){$('view-'+k).hidden=k!==tab;});
   document.querySelectorAll('#nav button').forEach(function(b){
    var active=b.dataset.tab===tab;b.classList.toggle('active',active);
@@ -805,8 +954,11 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
   function section(n,title,content,extra){
    return '<section class="form-section"><div class="form-section-head"><h4 class="form-section-title"><span class="step">'+n+'</span>'+e(title)+'</h4>'+(extra||'')+'</div>'+content+'</section>';
   }
+  var clk0=wibNow();
+  var minLogDate=clk0.minuteOfDay<=1?addDaysStr(clk0.date,-1):clk0.date;
   forms.logs=
    '<div class="notice full" id="logNotice"></div>'+
+   '<div class="field full"><label for="logs-Tanggal">Tanggal Log *</label><input id="logs-Tanggal" name="Tanggal" type="date" required value="'+e(clk0.defaultLogDate)+'" min="'+e(minLogDate)+'" max="'+e(clk0.date)+'"><p class="hint">Batas pengisian log harian pukul 00.01 WIB hari berikutnya.</p></div>'+
    section(1,'Checklist Pengawasan','<div class="checks">'+
    choice('logs','Cek_Cicle_Proyek','Cek Cicle Proyek',o.yesNo,'',{required:true})+
    choice('logs','Cek_SelfQC_Installer','Cek Self-QC Installer',o.yesNo,'',{required:true})+
@@ -928,21 +1080,35 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
     '<p><strong>Log NOC Catur:</strong> '+badge(r.Cek_Log_NOC_Catur)+' · <strong>295ERP:</strong> '+e(r.Cek_Antrean_295ERP)+'</p>';
    var badges=badge(r._tepatWaktu?'Tepat Waktu':'Terlambat');
    if(r.Butuh_Eskalasi_Manajer==='Ya')badges+=r.Catatan_Manajer?badge('Eskalasi Ditanggapi','blue'):badge('Eskalasi Terbuka');
+   var acts=[];
+   if(canEditLog(r))acts.push('<button type="button" class="btn secondary small" data-edit-log="'+e(r.ID_Log)+'">Edit</button>');
+   if(isManager())acts.push('<button type="button" class="btn danger small" data-delete-tab="Log_Harian_SPV" data-delete-id="'+e(r.ID_Log)+'" data-delete-label="Log '+e(dateLabel(r.Tanggal))+'">Hapus</button>');
    return record(r.ID_Log,dateLabel(r.Tanggal)+' · '+(r.Jam_Kirim||'–')+' WIB','Fokus Kerja Utama',badges,
-    focusTags(r.Fokus_Kerja_Utama)+'<p class="meta">PIC: '+e(r.PIC_SPV)+'</p>'+checks+para('Kendala',r.Kendala_Eskalasi)+para('Rencana besok',r.Rencana_Besok)+para('Keputusan Manajer',r.Catatan_Manajer));
+    focusTags(r.Fokus_Kerja_Utama)+'<p class="meta">PIC: '+e(r.PIC_SPV)+'</p>'+logRevisionView(r)+checks+para('Kendala',r.Kendala_Eskalasi)+para('Rencana besok',r.Rencana_Besok)+para('Keputusan Manajer',r.Catatan_Manajer),
+    acts.length?'<span></span><div class="record-actions">'+acts.join('')+'</div>':'');
   }
   if(key==='qcs'){
    var missing=evidence.filter(function(x){return r[x[0]]!=='OK';}).map(function(x){return x[1]+' ('+(r[x[0]]||'Belum')+')';});
+   var qActs=[];
+   if(isManager()){
+    qActs.push('<button type="button" class="btn secondary small" data-edit-qc="'+e(r.ID_QC)+'">Edit</button>');
+    qActs.push('<button type="button" class="btn danger small" data-delete-tab="Verifikasi_QC" data-delete-id="'+e(r.ID_QC)+'" data-delete-label="'+e(r.Nama_Proyek_Site)+'">Hapus</button>');
+   }
    return record(r.ID_QC,dateLabel(r.Tanggal),r.Nama_Proyek_Site,badge(r.Status_QC),
     '<p class="meta">'+e(r.Nama_Installer)+'</p><p><strong>Skor QC:</strong> '+num(r.Skor_QC)+' · <strong>Bukti:</strong> '+e(r.Kelengkapan_Bukti)+'</p>'+
     para('Temuan',r.Kategori_Temuan)+para('Bukti perlu dilengkapi',missing.join(', '))+para('Catatan',r.Catatan_SPV),
-    link(r.Link_Kartu_Cicle,'Buka Kartu Cicle'));
+    '<span>'+link(r.Link_Kartu_Cicle,'Buka Kartu Cicle')+'</span>'+(qActs.length?'<div class="record-actions">'+qActs.join('')+'</div>':''));
+  }
+  var tActs=['<button type="button" class="btn secondary small" data-ticket="'+e(r.ID_Tiket)+'">Update / Tutup Tiket</button>'];
+  if(isManager()){
+   tActs.push('<button type="button" class="btn secondary small" data-edit-ticket="'+e(r.ID_Tiket)+'">Edit</button>');
+   tActs.push('<button type="button" class="btn danger small" data-delete-tab="Gangguan_Site" data-delete-id="'+e(r.ID_Tiket)+'" data-delete-label="'+e(r.Site_Klien)+'">Hapus</button>');
   }
   return record(r.ID_Tiket,dateLabel(r.Tanggal_Lapor),r.Site_Klien,badge(r.Prioritas)+badge(r.Status)+ageBadge(r),
    '<p class="meta">'+e(r.Sistem)+' · PIC: '+e(r.PIC)+'</p>'+para('Keluhan',r.Keluhan)+
    para('Akar masalah',r.Kategori_Akar_Masalah)+para('Tindakan',r.Tindakan)+
    para('Tanggal selesai',r.Tanggal_Selesai?dateLabel(r.Tanggal_Selesai):''),
-   '<span>'+link(r.Link_Bukti,'Lihat bukti')+'</span><button type="button" class="btn secondary small" data-ticket="'+e(r.ID_Tiket)+'">Update / Tutup Tiket</button>');
+   '<span>'+link(r.Link_Bukti,'Lihat bukti')+'</span><div class="record-actions">'+tActs.join('')+'</div>');
  }
  function kpi(label,value,detail,opts){
   opts=opts||{};
@@ -1030,8 +1196,15 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
   $('sidebarLinks').innerHTML=renderLinks(visibleQuick,'');
   $('quickLinks').innerHTML=renderLinks(visibleQuick.concat([[d.links.kpiInstaller,'KPI Installer']]),'link');
 
-  $('logNotice').textContent='Tanggal '+dateLabel(d.today)+' · PIC Huda · Jam kirim dicatat otomatis oleh server (WIB).'+
-   (d.todayLog?' Log hari ini sudah tersimpan ('+d.todayLog.ID_Log+').':' Batas tepat waktu '+d.master.deadline+' WIB.');
+  var clkNow=wibNow();
+  var logDateInput=$('logs-Tanggal');
+  if(logDateInput){
+   logDateInput.min=clkNow.minuteOfDay<=1?addDaysStr(clkNow.date,-1):clkNow.date;
+   logDateInput.max=clkNow.date;
+   if(!logDateInput.value)logDateInput.value=clkNow.defaultLogDate;
+  }
+  $('logNotice').textContent='Batas pengisian log harian pukul 00.01 WIB hari berikutnya. Jam kirim dicatat otomatis oleh server (WIB).'+
+   (d.todayLog?' Log hari ini sudah tersimpan ('+d.todayLog.ID_Log+'); gunakan tombol Edit di riwayat untuk memperbarui.':' Target tepat waktu '+d.master.deadline+' WIB.');
 
   ['logs','qcs'].forEach(function(key){
    var list=d[key];
@@ -1181,12 +1354,130 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
  $('nav').innerHTML=Object.keys(pages).map(function(key){
   return '<button type="button" data-tab="'+key+'"'+(key==='dashboard'?' class="active" aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[key]+'</svg><span class="desktop-label">'+e(pages[key][0])+'</span><span class="mobile-label">'+e({dashboard:'Dashboard',logs:'Log',qcs:'QC',tickets:'Gangguan'}[key])+'</span></button>';
  }).join('');
+ var editContext=null;
+ var pendingDelete=null;
+ function openEditLog(id){
+  var d=state.data;if(!d)return;
+  var r=d.logs.filter(function(x){return String(x.ID_Log)===String(id);})[0];
+  if(!r){toast('Log tidak ditemukan.','error');return;}
+  if(!canEditLog(r)){toast('Batas edit log harian oleh SPV adalah sampai hari berikutnya pukul 23.59 WIB.','error');return;}
+  var o=d.options,afterCut=isAfterLogCutoff(r.Tanggal),needReason=!isManager()&&afterCut;
+  var curFocus=String(r.Fokus_Kerja_Utama||'').split(',').map(function(x){return x.trim();}).filter(Boolean);
+  editContext={type:'log',id:r.ID_Log};
+  $('editDialogTitle').textContent='Edit Log Harian '+r.ID_Log;
+  $('editDialogMeta').textContent='Tanggal '+dateLabel(r.Tanggal)+' · Jam kirim awal '+(r.Jam_Kirim||'–')+' WIB · PIC '+r.PIC_SPV+' (tetap dipertahankan)';
+  $('editDialogFields').innerHTML=
+   '<div class="field"><label>Cek Cicle Proyek *</label><select name="Cek_Cicle_Proyek" required>'+optionsHtml(o.yesNo,r.Cek_Cicle_Proyek)+'</select></div>'+
+   '<div class="field"><label>Cek Self-QC Installer *</label><select name="Cek_SelfQC_Installer" required>'+optionsHtml(o.yesNo,r.Cek_SelfQC_Installer)+'</select></div>'+
+   '<div class="field"><label>Cek Log NOC Catur *</label><select name="Cek_Log_NOC_Catur" required>'+optionsHtml(o.noc,r.Cek_Log_NOC_Catur)+'</select></div>'+
+   '<div class="field"><label>Cek Antrean 295ERP *</label><select name="Cek_Antrean_295ERP" required>'+optionsHtml(o.yesNo,r.Cek_Antrean_295ERP)+'</select></div>'+
+   '<div class="field full"><label>Fokus Kerja Utama *</label><div class="focus-chips" id="editFocusChips">'+
+   o.focus.map(function(v){var on=curFocus.indexOf(v)!==-1;return '<button type="button" class="focus-chip" data-edit-focus="'+e(v)+'" aria-pressed="'+(on?'true':'false')+'">'+svg('check')+'<span>'+e(v)+'</span></button>';}).join('')+
+   '</div></div>'+
+   '<div class="field full"><label>Butuh Eskalasi Manajer? *</label><select name="Butuh_Eskalasi_Manajer" id="editEscSelect" required>'+optionsHtml(o.yesNo,r.Butuh_Eskalasi_Manajer||'Tidak')+'</select></div>'+
+   '<div class="field full"><label>Kendala Eskalasi</label><textarea name="Kendala_Eskalasi" maxlength="5000">'+e(r.Kendala_Eskalasi||'')+'</textarea></div>'+
+   '<div class="field full"><label>Rencana Besok *</label><textarea name="Rencana_Besok" required maxlength="5000">'+e(r.Rencana_Besok||'')+'</textarea></div>'+
+   (isManager()?'<div class="field full"><label>Catatan Manajer</label><textarea name="Catatan_Manajer" maxlength="5000">'+e(r.Catatan_Manajer||'')+'</textarea></div>':'')+
+   '<div class="field full"><label>Alasan Edit'+(needReason?' *':'')+'</label><textarea name="Alasan_Edit" '+(needReason?'required ':'')+'maxlength="500" placeholder="Info tambahan dari installer"></textarea><p class="hint">'+(needReason?'Wajib diisi karena edit dilakukan setelah batas pukul 00.01 WIB.':'Opsional. Perubahan isi log akan dicatat di Riwayat Edit Log.')+'</p></div>';
+  $('editDialog').showModal();
+ }
+ function openEditQc(id){
+  var d=state.data;if(!d||!isManager())return;
+  var r=d.qcs.filter(function(x){return String(x.ID_QC)===String(id);})[0];
+  if(!r){toast('Data QC tidak ditemukan.','error');return;}
+  var o=d.options,m=d.master;
+  editContext={type:'qc',id:r.ID_QC};
+  $('editDialogTitle').textContent='Edit Verifikasi QC '+r.ID_QC;
+  $('editDialogMeta').textContent=r.Nama_Proyek_Site+' · '+r.Nama_Installer;
+  $('editDialogFields').innerHTML=
+   '<div class="field"><label>Tanggal *</label><input type="date" name="Tanggal" required value="'+e(r.Tanggal)+'"></div>'+
+   '<div class="field"><label>Nama Installer *</label><select name="Nama_Installer" required>'+optionsHtml(d.installers.map(function(i){return i.name;}),r.Nama_Installer)+'</select></div>'+
+   '<div class="field full"><label>Nama Proyek / Site *</label><input type="text" name="Nama_Proyek_Site" required value="'+e(r.Nama_Proyek_Site)+'"></div>'+
+   '<div class="field full"><label>Link Kartu Cicle *</label><input type="url" name="Link_Kartu_Cicle" required value="'+e(r.Link_Kartu_Cicle)+'"></div>'+
+   evidence.map(function(x){return '<div class="field"><label>'+e(x[1])+' *</label><select name="'+e(x[0])+'" required>'+optionsHtml(o.evidence,r[x[0]]||'Belum')+'</select></div>';}).join('')+
+   '<div class="field"><label>Skor QC (0–100) *</label><input type="number" name="Skor_QC" min="0" max="100" required value="'+e(r.Skor_QC)+'"></div>'+
+   '<div class="field"><label>Kategori Temuan *</label><select name="Kategori_Temuan" required>'+optionsHtml(m.findings,r.Kategori_Temuan||'Tidak Ada')+'</select></div>'+
+   '<div class="field full"><label>Catatan SPV</label><textarea name="Catatan_SPV" maxlength="5000">'+e(r.Catatan_SPV||'')+'</textarea></div>';
+  $('editDialog').showModal();
+ }
+ function openEditTicket(id){
+  var d=state.data;if(!d||!isManager())return;
+  var r=d.tickets.concat(d.openTickets||[],state.ticketList||[],state.progressTickets||[]).filter(function(x){return String(x.ID_Tiket)===String(id);})[0];
+  if(!r){toast('Tiket tidak ditemukan.','error');return;}
+  var o=d.options,m=d.master;
+  editContext={type:'ticket',id:r.ID_Tiket};
+  $('editDialogTitle').textContent='Edit Gangguan Site '+r.ID_Tiket;
+  $('editDialogMeta').textContent=r.Site_Klien+' · '+r.Sistem;
+  $('editDialogFields').innerHTML=
+   '<div class="field"><label>Tanggal Lapor *</label><input type="date" name="Tanggal_Lapor" required value="'+e(r.Tanggal_Lapor)+'"></div>'+
+   '<div class="field"><label>PIC Penanganan *</label><input type="text" name="PIC" required value="'+e(r.PIC)+'" list="picList"></div>'+
+   '<div class="field full"><label>Site Klien *</label><input type="text" name="Site_Klien" required value="'+e(r.Site_Klien)+'"></div>'+
+   '<div class="field"><label>Sistem *</label><select name="Sistem" required>'+optionsHtml(d.systems,r.Sistem)+'</select></div>'+
+   '<div class="field"><label>Prioritas *</label><select name="Prioritas" required>'+optionsHtml(o.priorities,r.Prioritas)+'</select></div>'+
+   '<div class="field full"><label>Keluhan *</label><textarea name="Keluhan" required maxlength="5000">'+e(r.Keluhan||'')+'</textarea></div>'+
+   '<div class="field"><label>Status *</label><select name="Status" required>'+optionsHtml(o.ticketStatuses,r.Status)+'</select></div>'+
+   '<div class="field"><label>Tanggal Selesai</label><input type="date" name="Tanggal_Selesai" value="'+e(r.Tanggal_Selesai||'')+'"></div>'+
+   '<div class="field full"><label>Kategori Akar Masalah *</label><select name="Kategori_Akar_Masalah" required>'+optionsHtml(m.rootCauses,r.Kategori_Akar_Masalah||'Belum Dianalisis')+'</select></div>'+
+   '<div class="field full"><label>Tindakan</label><textarea name="Tindakan" maxlength="5000">'+e(r.Tindakan||'')+'</textarea></div>'+
+   '<div class="field full"><label>Link Bukti</label><input type="url" name="Link_Bukti" value="'+e(r.Link_Bukti||'')+'"></div>';
+  $('editDialog').showModal();
+ }
+ function openDeleteConfirm(tab,id,label){
+  if(!isManager())return;
+  pendingDelete={tab:tab,id:id};
+  $('deleteDialogMeta').textContent=tab+' · '+id;
+  $('deleteDialogBody').textContent='Hapus data "'+(label||id)+'" ('+id+')?';
+  $('deleteDialog').showModal();
+ }
+ $('editDialogForm').addEventListener('click',function(ev){
+  var chip=ev.target.closest('[data-edit-focus]');
+  if(!chip)return;
+  chip.setAttribute('aria-pressed',chip.getAttribute('aria-pressed')==='true'?'false':'true');
+ });
+ $('editDialogForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  if(!editContext)return;
+  var f=ev.currentTarget,payload={};
+  new FormData(f).forEach(function(v,k){payload[k]=typeof v==='string'?v.trim():v;});
+  if(editContext.type==='log'){
+   var focus=[].slice.call($('editFocusChips').querySelectorAll('[data-edit-focus][aria-pressed="true"]')).map(function(b){return b.dataset.editFocus;});
+   if(!focus.length){toast('Pilih minimal 1 aktivitas Fokus Kerja Utama.','error');return;}
+   payload.ID_Log=editContext.id;
+   payload.Fokus_Kerja_Utama=focus;
+   submitDialog(f,'Simpan Perubahan',function(){return call('updateLogHarian',payload);},function(r){return 'Log '+r.id+' berhasil diperbarui.';});
+  }else if(editContext.type==='qc'){
+   payload.ID_QC=editContext.id;
+   submitDialog(f,'Simpan Perubahan',function(){return call('updateQcInstalasi',payload);},function(r){return 'Data QC '+r.id+' berhasil diperbarui.';});
+  }else if(editContext.type==='ticket'){
+   payload.ID_Tiket=editContext.id;
+   submitDialog(f,'Simpan Perubahan',function(){return call('updateTiketTroubleshooting',payload);},function(r){return 'Tiket '+r.id+' berhasil diperbarui.';});
+  }
+ });
+ $('confirmDeleteBtn').addEventListener('click',async function(){
+  if(!pendingDelete||!isManager()||state.busy)return;
+  var job=pendingDelete;
+  setBusy(true,'Menghapus data…');
+  var ok=false;
+  try{
+   await call('deleteRecord',{tab:job.tab,id:job.id});
+   ok=true;pendingDelete=null;
+   $('deleteDialog').close();document.body.appendChild($('toasts'));
+   toast('Data '+job.id+' berhasil dihapus dan diarsipkan.','success');
+  }catch(err){if(!err.unauthorized&&!err.stale)toast(err.message,'error');}
+  finally{setBusy(false);}
+  if(ok&&authToken&&state.data)await load(state.data.periode);
+ });
+
  document.addEventListener('click',function(ev){
-  var t=ev.target.closest('[data-tab],[data-go],[data-ticket],[data-filter],[data-close],[data-escalation]');
+  var t=ev.target.closest('[data-tab],[data-go],[data-ticket],[data-filter],[data-close],[data-escalation],[data-edit-log],[data-edit-qc],[data-edit-ticket],[data-delete-id]');
   if(!t)return;
   if(t.dataset.tab){navigate(t.dataset.tab);return;}
   if(t.dataset.go){navigate(t.dataset.go);return;}
   if(t.dataset.ticket){openTicket(t.dataset.ticket);return;}
+  if(t.dataset.editLog){openEditLog(t.dataset.editLog);return;}
+  if(t.dataset.editQc){openEditQc(t.dataset.editQc);return;}
+  if(t.dataset.editTicket){openEditTicket(t.dataset.editTicket);return;}
+  if(t.dataset.deleteId){openDeleteConfirm(t.dataset.deleteTab,t.dataset.deleteId,t.dataset.deleteLabel);return;}
   if(t.dataset.close){closeDialog(t.dataset.close);return;}
   if(t.dataset.escalation){
    if(!state.data||!state.data.canRespondEscalation||!state.data.user||state.data.user.role!=='MANAJER')return;
@@ -1240,11 +1531,41 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
    showLogin('');
   });
  });
- $('loginRetryBtn').addEventListener('click',function(){if(!state.busy&&authToken)load('');});
+ async function restoreSession(){
+  if(!authToken){showLogin('');return;}
+  showBoot('Menyiapkan sesi Anda.',false);
+  var lastErr='';
+  for(var i=0;i<4;i++){
+   try{
+    var data=await call('getAppBootstrap','');
+    if(!authToken)return;
+    if(!data||!data.user)throw new Error('Server tidak memberikan informasi sesi yang valid.');
+    var first=!state.data;state.data=data;state.progressTickets=[];
+    if(first)buildForms();
+    renderData();
+    showAuthenticated(data.user);
+    var savedTab=loadSavedTab();
+    if(savedTab&&savedTab!==state.tab)navigate(savedTab);
+    if(Number(data.kpi.tickets.activeAll||0)>activeTickets().length){
+     try{var progress=await call('getTiketList','On Progress');state.progressTickets=progress.tickets||[];renderActiveTickets();}catch(ignore){}
+    }
+    return;
+   }catch(err){
+    if(!authToken)return;
+    if(err&&err.unauthorized)return;
+    lastErr=(err&&err.message)?err.message:'Gagal menghubungi server.';
+    if(i<3)await wait(700*(i+1));
+   }
+  }
+  if(!authToken)return;
+  showBoot(lastErr+' Sesi Anda tetap tersimpan.',true);
+ }
+ $('bootRetry').addEventListener('click',function(){if(authToken)restoreSession();});
+ $('loginRetryBtn').addEventListener('click',function(){if(!state.busy&&authToken)restoreSession();});
  window.addEventListener('storage',function(ev){
   if(ev.key===AUTH_KEY&&ev.newValue!==authToken){
-   showLogin('');
-   if(ev.newValue){storeToken(ev.newValue);$('loginForm').hidden=true;load('');}
+   if(ev.newValue){storeToken(ev.newValue);restoreSession();}
+   else showLogin('');
   }
  });
 
@@ -1256,8 +1577,7 @@ body:not(.authenticated) .sidebar,body:not(.authenticated) .app-main{display:non
  document.querySelectorAll('[data-brand-logo]').forEach(function(img){img.src=brandLogo;});
  renderTodayDate(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));
  if(authToken){
-  $('loginStatus').textContent='Memeriksa sesi…';
-  load('');
+  restoreSession();
  }else{
   showLogin('');
  }
